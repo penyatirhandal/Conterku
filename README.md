@@ -1,8 +1,10 @@
 # ConterKu
 
-Aplikasi pencatat keuangan & hasil jual topup e-wallet/pulsa. Tampilan neo-brutalism, data tersimpan lokal di perangkat, dan berjalan **100% offline** (Tailwind + font ikut dibundel).
+Aplikasi pencatat keuangan & hasil jual topup e-wallet/pulsa. Tampilan minimalis, data tersimpan lokal di perangkat, dan berjalan **100% offline** (Tailwind + font ikut dibundel).
 
 Dibuat oleh **isac**.
+
+Repo: [github.com/penyatirhandal/Conterku](https://github.com/penyatirhandal/Conterku)
 
 ## Arsitektur
 
@@ -51,11 +53,12 @@ npx serve www            # atau buka www/index.html langsung di browser
 
 ## Mengganti logo / icon aplikasi
 
-1. Ganti `assets/icon-only.png`, `assets/icon-foreground.png`, `assets/icon-background.png`, dan `assets/splash.png` (minimal 1024×1024 untuk icon, 2732×2732 untuk splash).
-2. Jalankan `npm run assets:generate`.
-3. Commit `android/app/src/main/res/` lalu push.
+1. Siapkan gambar sumber (minimal 1024×1024 untuk icon, 2732×2732 untuk splash).
+2. Ganti `assets/icon-only.png`, `assets/icon-foreground.png`, `assets/icon-background.png`, dan `assets/splash.png`.
+3. Jalankan `npm run assets:generate`.
+4. Commit `android/app/src/main/res/` lalu push.
 
-Logo di dalam aplikasi memakai `www/assets/logo.png`. Pengguna juga bisa mengganti logo lewat menu **Rekap → Pengaturan Logo** (tersimpan di localStorage).
+Logo di dalam aplikasi memakai `www/assets/logo.png` dan bersifat tetap (tidak ada fitur unggah logo/profil pengguna).
 
 ## Data & backup
 

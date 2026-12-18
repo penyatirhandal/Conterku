@@ -3,28 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ConterKu — Pencatat Keuangan &amp; Hasil Jual Topup E-Walet Pulsa</title>
+  <meta name="theme-color" content="#F6F6F4" />
+  <title>ConterKu — Pencatat Keuangan &amp; Hasil Jual Topup E-Wallet Pulsa</title>
 
-  <!-- Favicon / ikon aplikasi -->
   <link rel="icon" type="image/png" href="assets/logo.png" />
-
-  <!-- Tailwind CSS + font lokal (di-compile dari src/input.css, 100% offline) -->
   <link rel="stylesheet" href="assets/tailwind.css" />
 
   <style>
     /* =========================================
-       CONTERKU NEO-BRUTALISM DESIGN TOKENS
+       CONTERKU MINIMAL DESIGN TOKENS
        ========================================= */
     :root {
-      --bg-cream: #FFFDF5;
-      --ink-black: #111111;
-      --brand-navy: #0B1F4D;
-      --accent-blue: #1D7AFC;
-      --accent-yellow: #FFC700;
-      --accent-mint: #22C55E;
-      --accent-danger: #FF4D4D;
-      --accent-purple: #7C3AED;
-      --card-white: #FFFFFF;
+      --bg: #F6F6F4;
+      --surface: #FFFFFF;
+      --ink: #18181B;
+      --muted: #71717A;
+      --faint: #A1A1AA;
+      --line: #E4E4E7;
+      --line-strong: #D4D4D8;
+      --soft: #F4F4F5;
+      --success: #047857;
+      --success-bg: #ECFDF5;
+      --danger: #B91C1C;
+      --danger-bg: #FEF2F2;
+      --warning: #B45309;
+      --warning-bg: #FFFBEB;
+      --info: #1D4ED8;
+      --info-bg: #EFF6FF;
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.04);
+      --shadow-md: 0 8px 24px rgba(24, 24, 27, 0.07);
     }
 
     * {
@@ -32,1034 +40,2212 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
-      font-family: 'Space Grotesk', sans-serif;
-      background-color: var(--bg-cream);
-      color: var(--ink-black);
-      /* Pola grid halus khas Neo-Brutalism */
-      background-image:
-        linear-gradient(to right, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(17, 17, 17, 0.06) 1px, transparent 1px);
-      background-size: 28px 28px;
+      margin: 0;
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
       min-height: 100vh;
       min-height: 100dvh;
       overflow-x: hidden;
-      /* Ruang bawah ekstra di mobile agar konten tidak tertutup Bottom Navbar + safe-area */
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
     }
 
     @media (min-width: 1024px) {
       body {
-        padding-bottom: 2.5rem;
+        padding-bottom: 0;
       }
     }
 
-    .font-mono-num {
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mono {
       font-family: 'JetBrains Mono', monospace;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Styling Teks Brand ConterKu */
-    .brand-wordmark {
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      text-shadow: 2px 2px 0px var(--ink-black);
+    .muted {
+      color: var(--muted);
     }
 
-    .brand-conter {
-      color: #FFFFFF;
-      -webkit-text-stroke: 1.5px var(--brand-navy);
-    }
-
-    .brand-ku {
-      color: var(--accent-yellow);
-      -webkit-text-stroke: 1.5px var(--brand-navy);
-    }
-
-    /* Kartu Neo-Brutalism */
-    .neo-card {
-      background-color: var(--card-white);
-      border: 3px solid var(--ink-black);
-      box-shadow: 4px 4px 0px var(--ink-black);
-      border-radius: 8px;
-    }
-
-    .neo-card-sm {
-      background-color: var(--card-white);
-      border: 3px solid var(--ink-black);
-      box-shadow: 4px 4px 0px var(--ink-black);
-      border-radius: 8px;
-    }
-
-    /* Tombol Neo-Brutalism dengan efek tekan mekanis */
-    .neo-btn {
-      border: 3px solid var(--ink-black);
-      box-shadow: 4px 4px 0px var(--ink-black);
-      border-radius: 6px;
+    .strong {
       font-weight: 700;
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      user-select: none;
+      color: var(--ink);
     }
 
-    .neo-btn:hover {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0px var(--ink-black);
-    }
-
-    .neo-btn:active {
-      transform: translate(4px, 4px);
-      box-shadow: 0px 0px 0px var(--ink-black);
-    }
-
-    .neo-btn-sm {
-      border: 2.5px solid var(--ink-black);
-      box-shadow: 3px 3px 0px var(--ink-black);
-      border-radius: 6px;
-      font-weight: 700;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.3rem;
-      user-select: none;
-    }
-
-    .neo-btn-sm:hover {
-      transform: translate(1.5px, 1.5px);
-      box-shadow: 1.5px 1.5px 0px var(--ink-black);
-    }
-
-    .neo-btn-sm:active {
-      transform: translate(3px, 3px);
-      box-shadow: 0px 0px 0px var(--ink-black);
-    }
-
-    /* Input & Select Neo-Brutalism */
-    .neo-input {
-      border: 3px solid var(--ink-black);
-      border-radius: 6px;
-      background-color: #FFFFFF;
-      padding: 0.65rem 0.85rem;
+    .eyebrow {
+      display: block;
+      font-size: 11px;
       font-weight: 600;
-      font-size: 16px; /* Mencegah auto-zoom otomatis pada iOS Safari */
-      outline: none;
-      width: 100%;
-      transition: box-shadow 0.12s ease, background-color 0.12s ease;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
-    @media (min-width: 640px) {
-      .neo-input {
-        font-size: 0.95rem;
+    .amount-positive {
+      color: var(--success);
+    }
+
+    .amount-negative {
+      color: var(--danger);
+    }
+
+    /* =========================================
+       APP SHELL & NAVIGATION
+       ========================================= */
+    .app-shell {
+      display: flex;
+      min-height: 100dvh;
+    }
+
+    .sidebar {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 248px;
+        flex: none;
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        padding: 24px 16px 20px;
+        background: var(--surface);
+        border-right: 1px solid var(--line);
       }
     }
 
-    .neo-input:focus {
-      box-shadow: 4px 4px 0px var(--ink-black);
-      background-color: #FFFDF0;
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Badge Neo-Brutalism */
-    .neo-badge {
-      border: 2.5px solid var(--ink-black);
-      border-radius: 5px;
-      font-weight: 700;
-      padding: 0.15rem 0.5rem;
-      font-size: 0.72rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    /* Tabel Neo-Brutalism */
-    .neo-table {
+    .content {
       width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 32px;
+      flex: 1;
     }
 
-    .neo-table th {
-      background-color: var(--accent-yellow);
-      border-bottom: 3px solid var(--ink-black);
-      border-right: 2px solid var(--ink-black);
-      padding: 0.75rem 0.85rem;
+    @media (min-width: 640px) {
+      .content {
+        padding: 28px 24px 40px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .content {
+        padding: 36px 40px 48px;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      padding: 4px 8px;
+      border: 0;
+      background: transparent;
       text-align: left;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: var(--shadow-sm);
+      flex: none;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 16px;
       font-weight: 700;
-      text-transform: uppercase;
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
     }
 
-    .neo-table th:last-child {
-      border-right: none;
+    .brand-tag {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
-    .neo-table td {
-      border-bottom: 2px solid var(--ink-black);
-      border-right: 2px solid var(--ink-black);
-      padding: 0.75rem 0.85rem;
-      vertical-align: middle;
-      background-color: #FFFFFF;
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 32px;
     }
 
-    .neo-table td:last-child {
-      border-right: none;
+    .side-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border: 0;
+      background: transparent;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .neo-table tr:last-child td {
-      border-bottom: none;
+    .side-link:hover {
+      background: var(--soft);
+      color: var(--ink);
     }
 
-    .neo-table tbody tr:hover td {
-      background-color: #FFFBEB;
+    .side-link.active {
+      background: var(--soft);
+      color: var(--ink);
+      font-weight: 600;
     }
 
-    /* Warna Aksen */
-    .bg-neo-yellow { background-color: var(--accent-yellow); color: #111111; }
-    .bg-neo-mint { background-color: var(--accent-mint); color: #111111; }
-    .bg-neo-danger { background-color: var(--accent-danger); color: #FFFFFF; }
-    .bg-neo-blue { background-color: var(--accent-blue); color: #FFFFFF; }
-    .bg-neo-purple { background-color: var(--accent-purple); color: #FFFFFF; }
-    .bg-neo-navy { background-color: var(--brand-navy); color: #FFFFFF; }
-    .bg-neo-white { background-color: var(--card-white); color: #111111; }
-
-    /* Bottom Navigation Bar (Mobile < 1024px) */
-    /* Safe area atas (status bar) saat mode edge-to-edge Android */
-    .app-header {
-      padding-top: env(safe-area-inset-top, 0px);
+    .side-link .icon {
+      width: 19px;
+      height: 19px;
     }
 
-    /* Toast tidak tertutup status bar */
-    #toastContainer {
-      top: calc(4rem + env(safe-area-inset-top, 0px));
+    .side-link-primary {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-weight: 600;
+      margin: 8px 0;
     }
 
-    .bottom-navbar {
+    .side-link-primary:hover,
+    .side-link-primary.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .sidebar-bottom {
+      padding-top: 16px;
+    }
+
+    .balance-mini {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+
+    .balance-mini-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-top: 6px;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .balance-mini-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+
+    .sidebar-date {
+      font-size: 11px;
+      color: var(--faint);
+      margin-top: 10px;
+      padding-left: 2px;
+    }
+
+    .mobile-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      background: rgba(246, 246, 244, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    @media (min-width: 1024px) {
+      .mobile-header {
+        display: none;
+      }
+    }
+
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mobile-brand .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+    }
+
+    .mobile-date {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 900;
-      background-color: var(--bg-cream);
-      border-top: 3px solid var(--ink-black);
-      box-shadow: 0 -4px 0 rgba(17, 17, 17, 0.08);
-      padding-bottom: env(safe-area-inset-bottom);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      padding: 6px 8px env(safe-area-inset-bottom);
     }
 
-    .nav-tab-btn {
+    @media (min-width: 1024px) {
+      .bottom-nav {
+        display: none;
+      }
+    }
+
+    .bottom-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+
+    .bottom-link {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 0.45rem 0.25rem;
-      border-radius: 6px;
-      border: 2.5px solid transparent;
-      font-weight: 700;
-      font-size: 0.72rem;
-      cursor: pointer;
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
-      user-select: none;
-      color: var(--ink-black);
+      gap: 3px;
+      padding: 6px 2px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: color 0.15s ease;
     }
 
-    .nav-tab-btn.active {
-      background-color: var(--accent-yellow);
-      border-color: var(--ink-black);
-      box-shadow: 3px 3px 0px var(--ink-black);
-      transform: translateY(-2px);
+    .bottom-link .icon {
+      width: 21px;
+      height: 21px;
     }
 
-    .nav-tab-catat {
-      background-color: var(--accent-blue);
+    .bottom-link.active {
+      color: var(--ink);
+    }
+
+    .bottom-link-catat .icon-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--ink);
       color: #FFFFFF;
-      border: 2.5px solid var(--ink-black);
-      box-shadow: 3px 3px 0px var(--ink-black);
-      transform: translateY(-4px);
-    }
-
-    .nav-tab-catat.active {
-      background-color: var(--accent-yellow);
-      color: var(--ink-black);
-      transform: translateY(-6px);
-      box-shadow: 4px 4px 0px var(--ink-black);
-    }
-
-    /* Desktop Left Sidebar Navigation (>= 1024px) */
-    .desktop-nav-btn {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      width: 100%;
-      text-align: left;
-      padding: 0.75rem 0.9rem;
-      border-radius: 8px;
-      border: 2.5px solid transparent;
+      justify-content: center;
+      margin-top: -10px;
+      border: 3px solid var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bottom-link-catat.active .icon-wrap {
+      background: #000000;
+    }
+
+    /* =========================================
+       PAGE HEADINGS, BUTTONS & BADGES
+       ========================================= */
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .page-title {
+      font-size: 24px;
       font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
-      user-select: none;
-      color: var(--ink-black);
+      letter-spacing: -0.03em;
+      margin: 0;
+      line-height: 1.15;
     }
 
-    .desktop-nav-btn:hover:not(.active) {
-      background-color: #FFF6D6;
-      border-color: var(--ink-black);
+    @media (min-width: 1024px) {
+      .page-title {
+        font-size: 28px;
+      }
     }
 
-    .desktop-nav-btn.active {
-      background-color: var(--accent-yellow);
-      border-color: var(--ink-black);
-      box-shadow: 4px 4px 0px var(--ink-black);
-      transform: translate(-1px, -1px);
+    .page-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 5px 0 0;
+      line-height: 1.5;
     }
 
-    .desktop-nav-catat {
-      background-color: var(--accent-blue);
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 9px 14px;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .btn-primary {
+      background: var(--ink);
       color: #FFFFFF;
-      border-color: var(--ink-black);
-      box-shadow: 3px 3px 0px var(--ink-black);
     }
 
-    .desktop-nav-catat:hover:not(.active) {
-      background-color: #1668DC;
+    .btn-primary:hover {
+      background: #000000;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover {
+      background: var(--soft);
+    }
+
+    .btn-soft {
+      background: var(--soft);
+      color: var(--ink);
+    }
+
+    .btn-soft:hover {
+      background: #EAEAEC;
+    }
+
+    .btn-danger {
+      background: var(--danger);
       color: #FFFFFF;
     }
 
-    .desktop-nav-catat.active {
-      background-color: var(--accent-yellow);
-      color: var(--ink-black);
+    .btn-danger:hover {
+      background: #991B1B;
     }
 
-    /* Animasi Tab Panel */
+    .btn-danger-ghost {
+      background: var(--surface);
+      border-color: #FECACA;
+      color: var(--danger);
+    }
+
+    .btn-danger-ghost:hover {
+      background: var(--danger-bg);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-sm .icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--muted);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--soft);
+      color: var(--ink);
+    }
+
+    .icon-btn .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .icon-btn-danger:hover {
+      background: var(--danger-bg);
+      border-color: #FECACA;
+      color: var(--danger);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+
+    .pill-neutral {
+      background: var(--soft);
+      color: var(--muted);
+    }
+
+    .pill-success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .pill-warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .pill-info {
+      background: var(--info-bg);
+      color: var(--info);
+    }
+
+    .pill-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* =========================================
+       CARDS, STATS, LISTS & QUICK ACTIONS
+       ========================================= */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 3px 0 0;
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stack-lg {
+      gap: 24px;
+    }
+
     .tab-panel {
       display: none;
-      animation: fadeSlideUp 0.18s ease-out;
     }
 
     .tab-panel.active {
       display: block;
+      animation: fadeUp 0.18s ease-out;
     }
 
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(8px); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Toast Animation */
-    @keyframes slideInRight {
-      from { transform: translateX(120%); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
 
-    .toast-enter {
-      animation: slideInRight 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    @media (min-width: 640px) {
+      .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
-    /* Scrollbar custom */
-    ::-webkit-scrollbar { width: 10px; height: 10px; }
-    ::-webkit-scrollbar-track { background: #FFFDF5; border-left: 2px solid #111; }
-    ::-webkit-scrollbar-thumb { background: #FFC700; border: 2px solid #111; }
+    @media (min-width: 1280px) {
+      .stat-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .stat-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .stat-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      flex: none;
+    }
+
+    .stat-icon .icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    .stat-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-top: 14px;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .stat-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .stat-note.is-positive {
+      color: var(--success);
+    }
+
+    .stat-note.is-danger {
+      color: var(--danger);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .quick-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .quick-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-align: left;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease;
+    }
+
+    .quick-btn:hover {
+      background: var(--soft);
+    }
+
+    .quick-btn .icon {
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+    }
+
+    .quick-btn span {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .list-row:last-child {
+      border-bottom: 0;
+    }
+
+    .list-main {
+      min-width: 0;
+    }
+
+    .list-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .list-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .list-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .list-end {
+      text-align: right;
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .list-amount {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .list-profit {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    .list-profit.amount-negative {
+      color: var(--danger);
+    }
+
+    .empty-state {
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state .icon {
+      width: 28px;
+      height: 28px;
+      margin: 0 auto 10px;
+      color: var(--faint);
+    }
+
+    .empty-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .empty-sub {
+      font-size: 12px;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       WALLETS
+       ========================================= */
+    .wallet-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .wallet-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .wallet-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .wallet-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .wallet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wallet-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .wallet-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: none;
+      box-shadow: 0 0 0 3px var(--soft);
+    }
+
+    .wallet-name {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .wallet-kind {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .wallet-balance {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 18px 0 16px;
+      word-break: break-word;
+    }
+
+    .wallet-balance.is-negative {
+      color: var(--danger);
+    }
+
+    .wallet-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .wallet-actions .btn {
+      flex: 1;
+    }
+
+    /* =========================================
+       FORMS
+       ========================================= */
+    .form-card {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .form-body {
+      padding: 20px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .form-body {
+        padding: 24px;
+      }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .field-label .optional {
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--faint);
+    }
+
+    .input {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background-color: var(--surface);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input::placeholder {
+      color: var(--faint);
+    }
+
+    .input:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+    }
+
+    select.input {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2371717A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
+      background-size: 15px;
+      padding-right: 34px;
+    }
+
+    .profit-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      flex-wrap: wrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .profit-box.is-positive {
+      background: var(--success-bg);
+      border-color: #A7F3D0;
+    }
+
+    .profit-box.is-negative {
+      background: var(--danger-bg);
+      border-color: #FECACA;
+    }
+
+    .profit-box.is-neutral {
+      background: var(--bg);
+    }
+
+    .profit-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .profit-box.is-positive .profit-value {
+      color: var(--success);
+    }
+
+    .profit-box.is-negative .profit-value {
+      color: var(--danger);
+    }
+
+    .profit-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* =========================================
+       HISTORY TABLE & FILTERS
+       ========================================= */
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (min-width: 768px) {
+      .filters {
+        grid-template-columns: 1.6fr 1fr 1fr;
+      }
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-wrap .icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--faint);
+      pointer-events: none;
+    }
+
+    .search-wrap .input {
+      padding-left: 34px;
+    }
+
+    .tx-mobile {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .tx-mobile {
+        display: none;
+      }
+    }
+
+    .tx-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .tx-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tx-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tx-card-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-top: 8px;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .tx-card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .tx-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      padding: 10px 8px;
+      background: var(--bg);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .tx-card-grid .eyebrow {
+      font-size: 9.5px;
+      letter-spacing: 0.05em;
+    }
+
+    .tx-card-grid .mono {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .tx-card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tx-card-actions .btn {
+      flex: 1;
+    }
+
+    .table-wrap {
+      display: none;
+      overflow-x: auto;
+    }
+
+    @media (min-width: 768px) {
+      .table-wrap {
+        display: block;
+      }
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .data-table th {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .data-table tbody tr:hover {
+      background: #FAFAF9;
+    }
+
+    .data-table .num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .data-table .cell-title {
+      font-weight: 600;
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+
+    .data-table .cell-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .data-table .actions {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* =========================================
+       CHART & EXPORT
+       ========================================= */
+    .chart-legend {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 18px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+
+    .legend-dot.sales {
+      background: #A1A1AA;
+    }
+
+    .legend-dot.profit {
+      background: var(--success);
+    }
+
+    .chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .chart-row-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .chart-row-value {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: var(--soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-track + .bar-track {
+      margin-top: 5px;
+    }
+
+    .bar {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .bar-sales {
+      background: #A1A1AA;
+    }
+
+    .bar-profit {
+      background: var(--success);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .action-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .action-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--soft);
+    }
+
+    .action-btn .icon {
+      width: 17px;
+      height: 17px;
+      color: var(--muted);
+    }
+
+    .action-btn.danger {
+      color: var(--danger);
+      border-color: #FECACA;
+    }
+
+    .action-btn.danger .icon {
+      color: var(--danger);
+    }
+
+    .action-btn.danger:hover {
+      background: var(--danger-bg);
+    }
+
+    .app-footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 11px;
+      color: var(--faint);
+    }
+
+    /* =========================================
+       MODAL, TOAST & SMALL PARTS
+       ========================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(24, 24, 27, 0.4);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.is-open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      max-height: calc(100dvh - 32px);
+      overflow: auto;
+      box-shadow: 0 24px 64px rgba(24, 24, 27, 0.18);
+      animation: modalIn 0.18s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px 0;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .modal-title::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ink);
+      margin-right: 9px;
+      vertical-align: middle;
+    }
+
+    .modal[data-tone="danger"] .modal-title::before {
+      background: var(--danger);
+    }
+
+    .modal[data-tone="success"] .modal-title::before {
+      background: var(--success);
+    }
+
+    .modal[data-tone="warning"] .modal-title::before {
+      background: var(--warning);
+    }
+
+    .modal-body {
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-text {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .modal-actions.vertical {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .info-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .info-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .info-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .chip:hover {
+      background: var(--soft);
+      color: var(--ink);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+
+    .check-row input {
+      margin-top: 2px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--ink);
+    }
+
+    .check-row strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .check-row small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    .toast-container {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      right: 14px;
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: calc(100% - 28px);
+      max-width: 360px;
+      pointer-events: none;
+    }
+
+    @media (min-width: 1024px) {
+      .toast-container {
+        top: 20px;
+        right: 20px;
+      }
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      box-shadow: var(--shadow-md);
+      animation: toastIn 0.2s ease-out;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .toast-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      background: var(--soft);
+      color: var(--muted);
+    }
+
+    .toast-icon .icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    .toast-success .toast-icon {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .toast-warning .toast-icon {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .toast-error .toast-icon {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .toast-info .toast-icon {
+      background: var(--info-bg);
+      color: var(--info);
+    }
+
+    .toast-text {
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.4;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toast-close {
+      border: 0;
+      background: transparent;
+      color: var(--faint);
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      flex: none;
+    }
+
+    .toast-close:hover {
+      background: var(--soft);
+      color: var(--ink);
+    }
+
+    .toast-close .icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--line-strong);
+      border-radius: 999px;
+      border: 2px solid var(--bg);
+    }
   </style>
 </head>
 <body>
+  <!-- Icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 9.5h18"/><circle cx="17" cy="14" r="1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r=".8"/><circle cx="3.5" cy="12" r=".8"/><circle cx="3.5" cy="18" r=".8"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></symbol>
+  </svg>
+
   <!-- =========================================
-       WRAPPER UTAMA (DESKTOP SIDEBAR + MOBILE/MAIN CONTENT)
+       APP SHELL
        ========================================= -->
-  <div class="lg:flex lg:min-h-[100dvh]">
+  <div class="app-shell">
+    <!-- Desktop sidebar -->
+    <aside class="sidebar" aria-label="Sidebar ConterKu">
+      <div>
+        <button type="button" class="brand" onclick="switchTab('beranda')">
+          <img src="assets/logo.png" alt="Logo ConterKu" class="brand-logo" />
+          <span>
+            <span class="brand-name">ConterKu</span>
+            <span class="brand-tag">Topup &amp; Pulsa</span>
+          </span>
+        </button>
 
-    <!-- =========================================
-         DESKTOP LEFT SIDEBAR (TAMPIL DI LAYAR >= 1024px)
-         ========================================= -->
-    <aside class="hidden lg:flex lg:flex-col lg:w-[260px] lg:shrink-0 lg:sticky lg:top-0 lg:h-[100dvh] bg-[#FFFDF5] border-r-[3px] border-[#111111] p-4 justify-between z-30">
-      <div class="space-y-5 overflow-y-auto pr-0.5">
-        <!-- Brand & Logo Desktop -->
-        <div class="flex items-center gap-3 pb-4 border-b-[3px] border-[#111111]">
-          <button
-            id="desktopLogoBtn"
-            onclick="openLogoSettingsModal()"
-            title="Klik untuk ganti logo ConterKu (PNG/JPG)"
-            class="w-12 h-12 shrink-0 bg-neo-blue border-[3px] border-[#111111] shadow-[3px_3px_0px_#111111] rounded-lg overflow-hidden flex items-center justify-center hover:translate-x-[1px] hover:translate-y-[1px] transition-transform cursor-pointer p-0.5"
-          >
-            <!-- Konten logo di-render oleh JS -->
-          </button>
-
-          <div class="min-w-0">
-            <div class="inline-flex items-center bg-neo-navy border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] px-2.5 py-0.5 rounded-md">
-              <span class="brand-wordmark text-xl tracking-tight">
-                <span class="brand-conter">Conter</span><span class="brand-ku">Ku</span>
-              </span>
-            </div>
-            <p class="text-[11px] font-bold text-[#0B1F4D] leading-tight mt-1">
-              Topup E-Wallet &amp; Pulsa
-            </p>
-          </div>
-        </div>
-
-        <!-- Status Lokal & Tanggal -->
-        <div class="bg-white border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] rounded-lg p-2.5 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="neo-badge bg-neo-mint text-[10px]">
-              <span class="w-2 h-2 rounded-full bg-[#111111] inline-block"></span>
-              MODE LOKAL
-            </span>
-            <span class="text-[10px] font-extrabold uppercase bg-neo-yellow border border-[#111111] px-1.5 py-0.5 rounded">
-              DESKTOP
-            </span>
-          </div>
-          <div id="desktopDate" class="font-mono-num text-xs font-bold text-[#111111]">
-            -
-          </div>
-        </div>
-
-        <!-- 5 Menu Navigasi Vertikal Desktop -->
-        <nav class="space-y-2" aria-label="Navigasi Desktop ConterKu">
-          <button id="dnav-beranda" onclick="switchTab('beranda')" class="desktop-nav-btn active">
-            <span class="text-lg leading-none">🏠</span>
+        <nav class="side-nav" aria-label="Navigasi utama">
+          <button type="button" id="dnav-beranda" onclick="switchTab('beranda')" class="side-link active">
+            <svg class="icon"><use href="#i-home"/></svg>
             <span>Beranda</span>
           </button>
-
-          <button id="dnav-dompet" onclick="switchTab('dompet')" class="desktop-nav-btn">
-            <span class="text-lg leading-none">💳</span>
+          <button type="button" id="dnav-dompet" onclick="switchTab('dompet')" class="side-link">
+            <svg class="icon"><use href="#i-wallet"/></svg>
             <span>Dompet</span>
           </button>
-
-          <button id="dnav-catat" onclick="switchTab('catat')" class="desktop-nav-btn desktop-nav-catat">
-            <span class="text-lg leading-none">➕</span>
-            <span>Catat Transaksi</span>
+          <button type="button" id="dnav-catat" onclick="switchTab('catat')" class="side-link side-link-primary">
+            <svg class="icon"><use href="#i-plus"/></svg>
+            <span>Catat transaksi</span>
           </button>
-
-          <button id="dnav-riwayat" onclick="switchTab('riwayat')" class="desktop-nav-btn">
-            <span class="text-lg leading-none">📜</span>
+          <button type="button" id="dnav-riwayat" onclick="switchTab('riwayat')" class="side-link">
+            <svg class="icon"><use href="#i-list"/></svg>
             <span>Riwayat</span>
           </button>
-
-          <button id="dnav-rekap" onclick="switchTab('rekap')" class="desktop-nav-btn">
-            <span class="text-lg leading-none">📊</span>
+          <button type="button" id="dnav-rekap" onclick="switchTab('rekap')" class="side-link">
+            <svg class="icon"><use href="#i-chart"/></svg>
             <span>Rekap</span>
           </button>
         </nav>
       </div>
 
-      <!-- Ringkasan Cepat Saldo Total di Bawah Sidebar -->
-      <div class="mt-4 pt-3 border-t-[3px] border-[#111111]">
-        <div class="bg-neo-blue border-[3px] border-[#111111] shadow-[4px_4px_0px_#111111] rounded-lg p-3 text-white">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase tracking-wider bg-white text-[#111111] border border-[#111111] px-1.5 py-0.5 rounded">
-              Total Saldo Aktif
-            </span>
-            <span class="text-sm">💼</span>
-          </div>
-          <div id="sidebarTotalBalance" class="font-mono-num text-lg font-extrabold mt-2 break-words leading-tight">
-            Rp 0
-          </div>
-          <div id="sidebarSubBalance" class="font-mono-num text-[11px] font-bold text-[#FFC700] mt-1 leading-snug">
-            Digital: Rp 0 • Tunai: Rp 0
-          </div>
+      <div class="sidebar-bottom">
+        <div class="balance-mini">
+          <span class="eyebrow">Total saldo</span>
+          <div id="sidebarTotalBalance" class="balance-mini-value">Rp 0</div>
+          <div id="sidebarSubBalance" class="balance-mini-sub">Digital Rp 0 · Tunai Rp 0</div>
         </div>
+        <div id="desktopDate" class="sidebar-date">-</div>
       </div>
     </aside>
 
-    <!-- =========================================
-         AREA KANAN / UTAMA (MOBILE HEADER + KONTEN)
-         ========================================= -->
-    <div class="flex-1 min-w-0 flex flex-col">
-
-      <!-- =========================================
-           MOBILE & TABLET HEADER (TAMPIL DI LAYAR < 1024px)
-           ========================================= -->
-      <header class="app-header lg:hidden sticky top-0 z-30 bg-[#FFFDF5]/95 backdrop-blur-sm border-b-[3px] border-[#111111]">
-        <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
-          <!-- Logo & Judul Brand (Klik logo untuk ganti logo kustom) -->
-          <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <button
-              id="headerLogoBtn"
-              onclick="openLogoSettingsModal()"
-              title="Klik untuk ganti logo ConterKu (PNG/JPG)"
-              class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 bg-neo-blue border-[3px] border-[#111111] shadow-[3px_3px_0px_#111111] rounded-lg overflow-hidden flex items-center justify-center hover:translate-x-[1px] hover:translate-y-[1px] transition-transform cursor-pointer p-0.5"
-            >
-              <!-- Konten logo (SVG default atau gambar kustom) di-render oleh JS -->
-            </button>
-
-            <div class="min-w-0">
-              <div class="inline-flex items-center bg-neo-navy border-[2.5px] border-[#111111] shadow-[3px_3px_0px_#111111] px-2 sm:px-2.5 py-0.5 rounded-md">
-                <h1 class="brand-wordmark text-base sm:text-xl tracking-tight">
-                  <span class="brand-conter">Conter</span><span class="brand-ku">Ku</span>
-                </h1>
-              </div>
-              <p class="text-[10px] sm:text-xs font-bold text-[#0B1F4D] truncate mt-0.5">
-                Pencatat Keuangan &amp; Hasil Jual Topup E-Walet Pulsa
-              </p>
-            </div>
-          </div>
-
-          <!-- Info Tanggal & Indikator Mode Layar -->
-          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <span id="headerDate" class="hidden sm:inline-block font-mono-num text-xs font-bold bg-white border-2 border-[#111111] px-2.5 py-1 rounded shadow-[2px_2px_0px_#111111]">
-              -
-            </span>
-            <span class="neo-badge bg-neo-yellow shadow-[2px_2px_0px_#111111] text-[10px] px-1.5 py-0.5">
-              📱 MOBILE
-            </span>
-            <span class="neo-badge bg-neo-mint shadow-[2px_2px_0px_#111111] text-[10px] px-1.5 py-0.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#111111] inline-block"></span>
-              LOKAL
-            </span>
+    <!-- Main column -->
+    <div class="main-col">
+      <!-- Mobile header -->
+      <header class="mobile-header">
+        <div class="mobile-brand">
+          <img src="assets/logo.png" alt="Logo ConterKu" class="brand-logo" />
+          <div>
+            <div class="brand-name">ConterKu</div>
+            <div id="headerDate" class="mobile-date">-</div>
           </div>
         </div>
+        <button type="button" class="icon-btn" onclick="switchTab('catat')" aria-label="Catat transaksi">
+          <svg class="icon"><use href="#i-plus"/></svg>
+        </button>
       </header>
 
-      <!-- =========================================
-           KONTEN UTAMA (5 TAB PANEL)
-           ========================================= -->
-      <main class="w-full max-w-5xl mx-auto px-3 sm:px-5 lg:px-6 pt-4 sm:pt-6 flex-1">
-
+      <main class="content">
         <!-- =========================================
-             TAB 1: BERANDA (DASHBOARD 4 KARTU)
+             TAB: BERANDA
              ========================================= -->
-        <section id="panel-beranda" class="tab-panel active space-y-5 sm:space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <section id="panel-beranda" class="tab-panel active">
+          <div class="page-head">
             <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h2 class="text-xl sm:text-2xl font-bold uppercase tracking-tight">Dashboard ConterKu</h2>
-                <span class="hidden lg:inline-flex neo-badge bg-neo-yellow text-[10px]">🖥️ Tampilan Desktop</span>
-              </div>
-              <p class="text-xs sm:text-sm font-medium text-neutral-700">Ringkasan saldo e-wallet, omzet, laba bersih, dan kasbon.</p>
+              <h2 class="page-title">Beranda</h2>
+              <p class="page-sub">Ringkasan saldo, omzet, laba bersih, dan kasbon.</p>
             </div>
-
-            <!-- Toggle Filter Periode -->
-            <div class="inline-flex border-[3px] border-[#111111] rounded-md overflow-hidden shadow-[4px_4px_0px_#111111] self-start">
-              <button
-                id="filterTodayBtn"
-                class="px-3.5 py-1.5 text-xs sm:text-sm font-bold bg-neo-yellow border-r-[3px] border-[#111111] transition-colors"
-                onclick="setStatsPeriod('today')"
-              >
-                Hari Ini
-              </button>
-              <button
-                id="filterAllBtn"
-                class="px-3.5 py-1.5 text-xs sm:text-sm font-bold bg-white hover:bg-neutral-100 transition-colors"
-                onclick="setStatsPeriod('all')"
-              >
-                Semua Waktu
-              </button>
+            <div class="segmented" role="group" aria-label="Filter periode">
+              <button type="button" id="filterTodayBtn" class="seg-btn active" onclick="setStatsPeriod('today')">Hari ini</button>
+              <button type="button" id="filterAllBtn" class="seg-btn" onclick="setStatsPeriod('all')">Semua</button>
             </div>
           </div>
 
-          <!-- 4 Kartu Metrik Utama (Responsif 1 -> 2 -> 4 kolom) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4">
-            <!-- Kartu 1: Total Saldo E-Wallet & Pulsa -->
-            <div class="neo-card bg-neo-blue p-3.5 sm:p-4 flex flex-col justify-between min-w-0">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-white text-[#111111] border-2 border-[#111111] px-2 py-0.5 rounded">
-                  Saldo E-Wallet &amp; Pulsa
-                </span>
-                <span class="text-lg sm:text-xl shrink-0">💳</span>
+          <div class="stack stack-lg">
+            <div class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-label">Saldo E-Wallet &amp; Pulsa</span>
+                  <span class="stat-icon"><svg class="icon"><use href="#i-wallet"/></svg></span>
+                </div>
+                <div id="statTotalWallet" class="stat-value">Rp 0</div>
+                <div id="statCashInfo" class="stat-note">Kas tunai Rp 0</div>
               </div>
-              <div class="mt-3 min-w-0">
-                <div id="statTotalWallet" class="font-mono-num text-xl sm:text-2xl font-extrabold leading-tight text-white break-words">Rp 0</div>
-                <p id="statCashInfo" class="text-[11px] sm:text-xs font-bold mt-2 bg-neo-yellow text-[#111111] inline-block px-2 py-0.5 rounded border-2 border-[#111111] break-words">
-                  Kas Tunai: Rp 0
-                </p>
+
+              <div class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-label">Omzet (<span class="period-label">Hari ini</span>)</span>
+                  <span class="stat-icon"><svg class="icon"><use href="#i-trend"/></svg></span>
+                </div>
+                <div id="statTotalSales" class="stat-value">Rp 0</div>
+                <div id="statSalesCount" class="stat-note">0 transaksi</div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-label">Laba Bersih (<span class="period-label">Hari ini</span>)</span>
+                  <span class="stat-icon"><svg class="icon"><use href="#i-chart"/></svg></span>
+                </div>
+                <div id="statTotalProfit" class="stat-value">Rp 0</div>
+                <div id="statProfitMargin" class="stat-note">Margin 0%</div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-label">Kasbon Belum Lunas</span>
+                  <span class="stat-icon"><svg class="icon"><use href="#i-receipt"/></svg></span>
+                </div>
+                <div id="statTotalKasbon" class="stat-value">Rp 0</div>
+                <div id="statKasbonCount" class="stat-note">0 belum lunas</div>
               </div>
             </div>
 
-            <!-- Kartu 2: Total Omzet -->
-            <div class="neo-card bg-neo-yellow p-3.5 sm:p-4 flex flex-col justify-between min-w-0">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-white text-[#111111] border-2 border-[#111111] px-2 py-0.5 rounded">
-                  Omzet (<span class="period-label">Hari Ini</span>)
-                </span>
-                <span class="text-lg sm:text-xl shrink-0">📈</span>
-              </div>
-              <div class="mt-3 min-w-0">
-                <div id="statTotalSales" class="font-mono-num text-xl sm:text-2xl font-extrabold leading-tight break-words">Rp 0</div>
-                <p id="statSalesCount" class="text-xs font-bold mt-2">0 transaksi tercatat</p>
-              </div>
-            </div>
-
-            <!-- Kartu 3: Laba Bersih -->
-            <div class="neo-card bg-neo-mint p-3.5 sm:p-4 flex flex-col justify-between min-w-0">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-white text-[#111111] border-2 border-[#111111] px-2 py-0.5 rounded">
-                  Laba Bersih (<span class="period-label">Hari Ini</span>)
-                </span>
-                <span class="text-lg sm:text-xl shrink-0">💰</span>
-              </div>
-              <div class="mt-3 min-w-0">
-                <div id="statTotalProfit" class="font-mono-num text-xl sm:text-2xl font-extrabold leading-tight break-words">Rp 0</div>
-                <p id="statProfitMargin" class="text-xs font-bold mt-2">Margin rata-rata: 0%</p>
-              </div>
-            </div>
-
-            <!-- Kartu 4: Total Kasbon Belum Lunas -->
-            <div class="neo-card bg-neo-danger p-3.5 sm:p-4 flex flex-col justify-between min-w-0">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-white text-[#111111] border-2 border-[#111111] px-2 py-0.5 rounded">
-                  Kasbon Belum Lunas
-                </span>
-                <span class="text-lg sm:text-xl shrink-0">📝</span>
-              </div>
-              <div class="mt-3 min-w-0">
-                <div id="statTotalKasbon" class="font-mono-num text-xl sm:text-2xl font-extrabold leading-tight text-white break-words">Rp 0</div>
-                <p id="statKasbonCount" class="text-xs font-bold mt-2 text-white">0 transaksi belum lunas</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tombol Pintas -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-            <button onclick="switchTab('catat')" class="neo-btn bg-neo-yellow py-3 px-2.5 sm:px-3 text-xs sm:text-sm">
-              ⚡ Catat Transaksi
-            </button>
-            <button onclick="switchTab('dompet')" class="neo-btn bg-neo-blue py-3 px-2.5 sm:px-3 text-xs sm:text-sm">
-              💳 Kelola Saldo
-            </button>
-            <button onclick="switchTab('riwayat'); document.getElementById('filterStatus').value='kasbon'; renderTransactions();" class="neo-btn bg-neo-danger py-3 px-2.5 sm:px-3 text-xs sm:text-sm">
-              📝 Cek Kasbon
-            </button>
-            <button onclick="switchTab('rekap')" class="neo-btn bg-neo-purple py-3 px-2.5 sm:px-3 text-xs sm:text-sm">
-              📊 Lihat Laporan
-            </button>
-          </div>
-
-          <!-- Daftar Ringkas 5 Transaksi Terakhir -->
-          <div class="neo-card bg-white overflow-hidden">
-            <div class="px-4 py-3 border-b-[3px] border-[#111111] bg-[#FFFDF5] flex items-center justify-between gap-2">
-              <h3 class="font-bold text-sm sm:text-base uppercase">⚡ 5 Transaksi Terakhir</h3>
-              <button onclick="switchTab('riwayat')" class="neo-btn-sm bg-neo-yellow px-2.5 py-1 text-xs shrink-0">
-                Lihat Semua →
+            <div class="quick-grid">
+              <button type="button" class="quick-btn" onclick="switchTab('catat')">
+                <svg class="icon"><use href="#i-plus"/></svg>
+                <span>Catat transaksi</span>
+              </button>
+              <button type="button" class="quick-btn" onclick="switchTab('dompet')">
+                <svg class="icon"><use href="#i-wallet"/></svg>
+                <span>Kelola saldo</span>
+              </button>
+              <button type="button" class="quick-btn" onclick="switchTab('riwayat'); document.getElementById('filterStatus').value='kasbon'; renderTransactions();">
+                <svg class="icon"><use href="#i-receipt"/></svg>
+                <span>Cek kasbon</span>
+              </button>
+              <button type="button" class="quick-btn" onclick="switchTab('rekap')">
+                <svg class="icon"><use href="#i-chart"/></svg>
+                <span>Lihat rekap</span>
               </button>
             </div>
-            <div id="recentTxList" class="divide-y-2 divide-[#111111]">
-              <!-- Di-render dinamis oleh JS -->
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Transaksi terakhir</h3>
+                  <p class="card-sub">5 aktivitas terbaru</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="switchTab('riwayat')">Lihat semua</button>
+              </div>
+              <div id="recentTxList" class="list"></div>
             </div>
           </div>
         </section>
 
         <!-- =========================================
-             TAB 2: DOMPET (KELOLA SALDO & HAPUS 1 DOMPET)
+             TAB: DOMPET
              ========================================= -->
-        <section id="panel-dompet" class="tab-panel space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+        <section id="panel-dompet" class="tab-panel">
+          <div class="page-head">
             <div>
-              <h2 class="text-xl sm:text-2xl font-bold uppercase tracking-tight">Dompet &amp; Saldo Deposit</h2>
-              <p class="text-xs sm:text-sm font-medium text-neutral-700">Kelola saldo e-wallet, server pulsa, dan kas tunai konter Anda.</p>
+              <h2 class="page-title">Dompet</h2>
+              <p class="page-sub">Kelola saldo e-wallet, server pulsa, dan kas tunai.</p>
             </div>
-            <button id="btnAddWallet" class="neo-btn bg-neo-yellow px-4 py-2 text-xs sm:text-sm">
-              + Tambah Dompet Baru
+            <button type="button" id="btnAddWallet" class="btn btn-primary">
+              <svg class="icon"><use href="#i-plus"/></svg>
+              Tambah dompet
             </button>
           </div>
 
-          <!-- Grid Kartu Dompet -->
-          <div id="walletGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
-            <!-- Di-render dinamis oleh JS -->
-          </div>
+          <div id="walletGrid" class="wallet-grid"></div>
         </section>
 
         <!-- =========================================
-             TAB 3: CATAT (FORM TRANSAKSI CERDAS)
+             TAB: CATAT TRANSAKSI
              ========================================= -->
         <section id="panel-catat" class="tab-panel">
-          <div class="max-w-2xl mx-auto neo-card p-4 sm:p-6 bg-white">
-            <div class="flex items-center justify-between border-b-[3px] border-[#111111] pb-3 mb-5 gap-2">
-              <h2 class="text-lg sm:text-xl font-bold uppercase tracking-tight flex items-center gap-2">
-                <span class="bg-neo-yellow border-2 border-[#111111] px-2 py-0.5 rounded text-base">⚡</span>
-                Catat Transaksi Baru
-              </h2>
-              <span class="neo-badge bg-neo-blue shrink-0">Auto Saldo</span>
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Catat transaksi</h2>
+              <p class="page-sub">Tambahkan penjualan topup, pulsa, atau token.</p>
+            </div>
+          </div>
+
+          <div class="card form-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Detail transaksi</h3>
+                <p class="card-sub">Saldo dompet diperbarui otomatis</p>
+              </div>
+              <span class="pill pill-neutral">Auto saldo</span>
             </div>
 
-            <form id="txForm" class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-                <!-- Tanggal -->
-                <div>
-                  <label for="txDate" class="block text-xs font-bold uppercase mb-1.5">Tanggal Transaksi</label>
-                  <input type="date" id="txDate" class="neo-input font-mono-num" required />
+            <form id="txForm" class="form-body">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="txDate" class="field-label">Tanggal</label>
+                  <input type="date" id="txDate" class="input mono" required />
                 </div>
 
-                <!-- Kategori -->
-                <div>
-                  <label for="txCategory" class="block text-xs font-bold uppercase mb-1.5">Kategori</label>
-                  <select id="txCategory" class="neo-input" required>
-                    <option value="Topup E-Wallet">💳 Topup E-Wallet</option>
-                    <option value="Pulsa">📱 Pulsa</option>
-                    <option value="Paket Data">🌐 Paket Data</option>
-                    <option value="Token PLN">⚡ Token PLN</option>
-                    <option value="Transfer Bank">🏦 Transfer Bank</option>
-                    <option value="Lainnya">📦 Lainnya</option>
+                <div class="field">
+                  <label for="txCategory" class="field-label">Kategori</label>
+                  <select id="txCategory" class="input" required>
+                    <option value="Topup E-Wallet">Topup E-Wallet</option>
+                    <option value="Pulsa">Pulsa</option>
+                    <option value="Paket Data">Paket Data</option>
+                    <option value="Token PLN">Token PLN</option>
+                    <option value="Transfer Bank">Transfer Bank</option>
+                    <option value="Lainnya">Lainnya</option>
                   </select>
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-                <!-- Nama Produk / Keterangan -->
-                <div>
-                  <label for="txProduct" class="block text-xs font-bold uppercase mb-1.5">Nama Produk / Keterangan</label>
-                  <input
-                    type="text"
-                    id="txProduct"
-                    class="neo-input"
-                    placeholder="Contoh: Topup DANA 100k / Pulsa Tsel 20k"
-                    required
-                  />
+              <div class="form-grid">
+                <div class="field">
+                  <label for="txProduct" class="field-label">Nama produk / keterangan</label>
+                  <input type="text" id="txProduct" class="input" placeholder="Contoh: Topup DANA 100k" required />
                 </div>
 
-                <!-- Nomor HP / Pelanggan (Opsional) -->
-                <div>
-                  <label for="txCustomer" class="block text-xs font-bold uppercase mb-1.5">No. HP / Nama Pelanggan <span class="text-neutral-500 font-normal">(Opsional)</span></label>
-                  <input
-                    type="text"
-                    id="txCustomer"
-                    class="neo-input"
-                    placeholder="Contoh: 08123456789 - Budi"
-                  />
+                <div class="field">
+                  <label for="txCustomer" class="field-label">No. HP / pelanggan <span class="optional">(opsional)</span></label>
+                  <input type="text" id="txCustomer" class="input" placeholder="Contoh: 08123456789 - Budi" />
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-                <!-- Sumber Saldo -->
-                <div>
-                  <label for="txWallet" class="block text-xs font-bold uppercase mb-1.5">Sumber Saldo (Dipotong Modal)</label>
-                  <select id="txWallet" class="neo-input" required>
-                    <!-- Diisi dinamis oleh JS -->
-                  </select>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="txWallet" class="field-label">Sumber saldo</label>
+                  <select id="txWallet" class="input" required></select>
                 </div>
 
-                <!-- Status Pembayaran -->
-                <div>
-                  <label for="txStatus" class="block text-xs font-bold uppercase mb-1.5">Status Pembayaran</label>
-                  <select id="txStatus" class="neo-input" required>
-                    <option value="lunas_tunai">✅ Lunas Tunai (Masuk Kas Tunai)</option>
-                    <option value="lunas_transfer">🏦 Lunas Transfer</option>
-                    <option value="kasbon">📝 Kasbon / Hutang</option>
+                <div class="field">
+                  <label for="txStatus" class="field-label">Status pembayaran</label>
+                  <select id="txStatus" class="input" required>
+                    <option value="lunas_tunai">Lunas tunai (masuk kas tunai)</option>
+                    <option value="lunas_transfer">Lunas transfer</option>
+                    <option value="kasbon">Kasbon / hutang</option>
                   </select>
                 </div>
               </div>
 
-              <!-- Harga Modal & Harga Jual -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-                <div>
-                  <label for="txModal" class="block text-xs font-bold uppercase mb-1.5">Harga Modal (Rp)</label>
-                  <input
-                    type="number"
-                    id="txModal"
-                    class="neo-input font-mono-num"
-                    placeholder="19500"
-                    min="0"
-                    step="100"
-                    required
-                  />
+              <div class="form-grid">
+                <div class="field">
+                  <label for="txModal" class="field-label">Harga modal (Rp)</label>
+                  <input type="number" id="txModal" class="input mono" placeholder="19500" min="0" step="100" required />
                 </div>
 
-                <div>
-                  <label for="txJual" class="block text-xs font-bold uppercase mb-1.5">Harga Jual (Rp)</label>
-                  <input
-                    type="number"
-                    id="txJual"
-                    class="neo-input font-mono-num"
-                    placeholder="22000"
-                    min="0"
-                    step="100"
-                    required
-                  />
+                <div class="field">
+                  <label for="txJual" class="field-label">Harga jual (Rp)</label>
+                  <input type="number" id="txJual" class="input mono" placeholder="22000" min="0" step="100" required />
                 </div>
               </div>
 
-              <!-- Preview Real-time Keuntungan -->
-              <div
-                id="profitPreviewBox"
-                class="border-[3px] border-[#111111] rounded-md p-3.5 bg-neo-yellow flex flex-wrap items-center justify-between gap-2"
-              >
+              <div id="profitPreviewBox" class="profit-box is-neutral">
                 <div>
-                  <span class="text-xs font-bold uppercase block">Estimasi Keuntungan</span>
-                  <span id="profitPreviewHint" class="text-xs font-medium">Harga Jual dikurangi Harga Modal</span>
+                  <span class="eyebrow">Estimasi keuntungan</span>
+                  <span id="profitPreviewHint" class="profit-hint">Harga jual dikurangi harga modal</span>
                 </div>
-                <div id="profitPreviewValue" class="font-mono-num text-xl sm:text-2xl font-extrabold break-words">Rp 0</div>
+                <div id="profitPreviewValue" class="profit-value">Rp 0</div>
               </div>
 
-              <button type="submit" class="neo-btn bg-neo-yellow w-full py-3.5 text-sm sm:text-base uppercase tracking-wide">
-                💾 Simpan Transaksi
+              <button type="submit" class="btn btn-primary btn-block">
+                <svg class="icon"><use href="#i-check"/></svg>
+                Simpan transaksi
               </button>
             </form>
           </div>
         </section>
-
         <!-- =========================================
-             TAB 4: RIWAYAT (CARI, FILTER, MOBILE CARD VIEW & DESKTOP TABLE VIEW)
+             TAB: RIWAYAT
              ========================================= -->
-        <section id="panel-riwayat" class="tab-panel space-y-4">
-          <div class="neo-card bg-white overflow-hidden">
-            <div class="p-4 sm:p-5 border-b-[3px] border-[#111111] bg-[#FFFDF5] space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 class="text-lg sm:text-xl font-bold uppercase tracking-tight">Riwayat &amp; Kasbon</h2>
-                  <p class="text-xs sm:text-sm font-medium text-neutral-700">Cari, filter dompet/status, lunasi kasbon, atau hapus 1 transaksi.</p>
-                </div>
-                <span id="txCountBadge" class="neo-badge bg-neo-yellow font-mono-num">0 Data</span>
-              </div>
+        <section id="panel-riwayat" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Riwayat</h2>
+              <p class="page-sub">Cari, filter, lunasi kasbon, atau hapus transaksi.</p>
+            </div>
+            <span id="txCountBadge" class="pill pill-neutral mono">0 data</span>
+          </div>
 
-              <!-- Filter & Search -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <input
-                  type="text"
-                  id="searchTx"
-                  class="neo-input text-sm py-2"
-                  placeholder="🔍 Cari produk / pelanggan / kategori..."
-                />
-                <select id="filterStatus" class="neo-input text-sm py-2">
-                  <option value="all">Semua Status</option>
-                  <option value="lunas">Lunas</option>
-                  <option value="kasbon">Kasbon</option>
-                </select>
-                <select id="filterWallet" class="neo-input text-sm py-2">
-                  <option value="all">Semua Dompet</option>
-                  <!-- Diisi dinamis oleh JS -->
-                </select>
+          <div class="card">
+            <div class="filters">
+              <div class="search-wrap">
+                <svg class="icon"><use href="#i-search"/></svg>
+                <input type="text" id="searchTx" class="input" placeholder="Cari produk, pelanggan, kategori..." />
               </div>
+              <select id="filterStatus" class="input" aria-label="Filter status">
+                <option value="all">Semua status</option>
+                <option value="lunas">Lunas</option>
+                <option value="kasbon">Kasbon</option>
+              </select>
+              <select id="filterWallet" class="input" aria-label="Filter dompet">
+                <option value="all">Semua dompet</option>
+              </select>
             </div>
 
-            <!-- TAMPILAN MOBILE (< 768px): KARTU RINGKAS NEO-BRUTALISM TANPA SCROLL HORIZONTAL -->
-            <div id="txMobileList" class="md:hidden p-3 space-y-3 bg-[#FFFDF5]/50">
-              <!-- Di-render dinamis oleh JS -->
-            </div>
+            <div id="txMobileList" class="tx-mobile"></div>
 
-            <!-- TAMPILAN DESKTOP & TABLET (>= 768px): TABEL LENGKAP NEO-BRUTALISM -->
-            <div class="hidden md:block overflow-x-auto">
-              <table class="neo-table">
+            <div class="table-wrap">
+              <table class="data-table">
                 <thead>
                   <tr>
                     <th>Tanggal</th>
                     <th>Kategori</th>
-                    <th>Produk, Pelanggan &amp; Sumber</th>
-                    <th class="text-right">Modal</th>
-                    <th class="text-right">Jual</th>
-                    <th class="text-right">Untung</th>
-                    <th class="text-center">Status</th>
-                    <th class="text-center">Aksi</th>
+                    <th>Produk &amp; pelanggan</th>
+                    <th style="text-align:right">Modal</th>
+                    <th style="text-align:right">Jual</th>
+                    <th style="text-align:right">Untung</th>
+                    <th>Status</th>
+                    <th style="text-align:right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody id="txTableBody">
-                  <!-- Di-render dinamis oleh JS -->
-                </tbody>
+                <tbody id="txTableBody"></tbody>
               </table>
             </div>
           </div>
         </section>
 
         <!-- =========================================
-             TAB 5: REKAP (GRAFIK, BACKUP, LOGO & RESET)
+             TAB: REKAP
              ========================================= -->
-        <section id="panel-rekap" class="tab-panel space-y-5 sm:space-y-6">
-          <!-- Grafik Perbandingan Omzet vs Untung -->
-          <div class="neo-card p-4 sm:p-6 bg-white">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#111111] pb-3 mb-4">
-              <h2 class="text-lg sm:text-xl font-bold uppercase tracking-tight">📊 Grafik Omzet vs Untung</h2>
-              <div class="inline-flex border-2 border-[#111111] rounded overflow-hidden shadow-[2px_2px_0px_#111111]">
-                <button
-                  id="chartTab7Days"
-                  onclick="setChartMode('7days')"
-                  class="px-3 py-1 text-xs font-bold bg-neo-blue border-r-2 border-[#111111]"
-                >
-                  7 Hari Terakhir
-                </button>
-                <button
-                  id="chartTabCategory"
-                  onclick="setChartMode('category')"
-                  class="px-3 py-1 text-xs font-bold bg-white text-[#111111]"
-                >
-                  Per Kategori
-                </button>
-              </div>
-            </div>
-
-            <!-- Legend -->
-            <div class="flex items-center gap-4 mb-4 text-xs font-bold">
-              <div class="flex items-center gap-1.5">
-                <span class="w-4 h-4 bg-neo-yellow border-2 border-[#111111] inline-block rounded-sm"></span>
-                <span>Omzet</span>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <span class="w-4 h-4 bg-neo-mint border-2 border-[#111111] inline-block rounded-sm"></span>
-                <span>Laba Bersih</span>
-              </div>
-            </div>
-
-            <!-- Container Bar Chart -->
-            <div id="chartContainer" class="space-y-4">
-              <!-- Di-render dinamis oleh JS -->
+        <section id="panel-rekap" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Rekap</h2>
+              <p class="page-sub">Grafik performa dan pengelolaan data.</p>
             </div>
           </div>
 
-          <!-- Pengaturan Logo Kustom ConterKu -->
-          <div class="neo-card p-4 sm:p-6 bg-white space-y-4">
-            <div class="border-b-[3px] border-[#111111] pb-3">
-              <h2 class="text-lg sm:text-xl font-bold uppercase tracking-tight">🎨 Pengaturan Logo ConterKu</h2>
-              <p class="text-xs sm:text-sm font-medium text-neutral-700">Unggah file logo PNG/JPG Anda sendiri agar tampil permanen di header &amp; sidebar.</p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-4">
-              <div id="rekapLogoPreview" class="w-16 h-16 shrink-0 bg-neo-blue border-[3px] border-[#111111] shadow-[3px_3px_0px_#111111] rounded-lg overflow-hidden flex items-center justify-center p-1">
-                <!-- Preview logo saat ini -->
+          <div class="stack stack-lg">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Omzet vs laba bersih</h3>
+                  <p class="card-sub">Perbandingan pendapatan dan keuntungan</p>
+                </div>
+                <div class="segmented" role="group" aria-label="Mode grafik">
+                  <button type="button" id="chartTab7Days" class="seg-btn active" onclick="setChartMode('7days')">7 hari</button>
+                  <button type="button" id="chartTabCategory" class="seg-btn" onclick="setChartMode('category')">Kategori</button>
+                </div>
               </div>
-              <div class="flex flex-wrap gap-2.5">
-                <label class="neo-btn bg-neo-yellow px-4 py-2 text-xs sm:text-sm cursor-pointer">
-                  🖼️ Unggah Logo (PNG/JPG)
-                  <input type="file" id="inputLogoUpload" accept="image/png,image/jpeg,image/webp" class="hidden" />
-                </label>
-                <button id="btnResetLogo" class="neo-btn bg-neo-white px-4 py-2 text-xs sm:text-sm">
-                  ↺ Reset ke Logo Default
-                </button>
+              <div class="card-body">
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="legend-dot sales"></span>Omzet</span>
+                  <span class="legend-item"><span class="legend-dot profit"></span>Laba bersih</span>
+                </div>
+                <div id="chartContainer" class="chart-list"></div>
               </div>
             </div>
-          </div>
 
-          <!-- Panel Export, Backup, Import & Reset -->
-          <div class="neo-card p-4 sm:p-6 bg-white space-y-4">
-            <div class="border-b-[3px] border-[#111111] pb-3">
-              <h2 class="text-lg sm:text-xl font-bold uppercase tracking-tight">💾 Export, Backup &amp; Reset Data</h2>
-              <p class="text-xs sm:text-sm font-medium text-neutral-700">Semua data tersimpan otomatis di browser (localStorage). Lakukan backup JSON secara berkala.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              <button id="btnExportCSV" class="neo-btn bg-neo-mint py-3 px-4 text-xs sm:text-sm">
-                📊 Export CSV
-              </button>
-              <button id="btnBackupJSON" class="neo-btn bg-neo-blue py-3 px-4 text-xs sm:text-sm">
-                💾 Backup JSON
-              </button>
-              <label class="neo-btn bg-neo-white py-3 px-4 text-xs sm:text-sm cursor-pointer">
-                📂 Import JSON
-                <input type="file" id="inputImportJSON" accept=".json" class="hidden" />
-              </label>
-              <button id="btnSampleData" class="neo-btn bg-neo-purple py-3 px-4 text-xs sm:text-sm">
-                ⚡ Muat Data Contoh
-              </button>
-              <button id="btnResetData" class="neo-btn bg-neo-danger py-3 px-4 text-xs sm:text-sm sm:col-span-2 lg:col-span-2">
-                🗑️ Reset Semua Data
-              </button>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Data &amp; backup</h3>
+                  <p class="card-sub">Data tersimpan otomatis di perangkat ini.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="action-grid">
+                  <button type="button" id="btnExportCSV" class="action-btn">
+                    <svg class="icon"><use href="#i-download"/></svg>
+                    Export CSV
+                  </button>
+                  <button type="button" id="btnBackupJSON" class="action-btn">
+                    <svg class="icon"><use href="#i-download"/></svg>
+                    Backup JSON
+                  </button>
+                  <label class="action-btn" style="cursor:pointer">
+                    <svg class="icon"><use href="#i-upload"/></svg>
+                    Import JSON
+                    <input type="file" id="inputImportJSON" accept=".json" hidden />
+                  </label>
+                  <button type="button" id="btnSampleData" class="action-btn">
+                    <svg class="icon"><use href="#i-receipt"/></svg>
+                    Muat data contoh
+                  </button>
+                  <button type="button" id="btnResetData" class="action-btn danger span-2">
+                    <svg class="icon"><use href="#i-trash"/></svg>
+                    Reset semua data
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- Footer pembuat aplikasi -->
-        <footer class="mt-6 pb-1 text-center">
-          <p class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-neutral-600 border-t-2 border-dashed border-neutral-300 pt-3 px-4">
-            ConterKu <span class="text-neutral-400">·</span> by <span class="text-[#111111]">isac</span>
-          </p>
-        </footer>
+        <footer class="app-footer">ConterKu · by isac</footer>
       </main>
     </div>
   </div>
 
-  <!-- =========================================
-       MOBILE BOTTOM NAVIGATION BAR (FIXED DI BAWAH < 1024px)
-       ========================================= -->
-  <nav class="bottom-navbar lg:hidden" aria-label="Navigasi Mobile ConterKu">
-    <div class="max-w-3xl mx-auto px-2 py-2 grid grid-cols-5 gap-1.5 items-center">
-      <button id="nav-beranda" onclick="switchTab('beranda')" class="nav-tab-btn active">
-        <span class="text-lg leading-none">🏠</span>
+  <!-- Mobile bottom nav -->
+  <nav class="bottom-nav" aria-label="Navigasi mobile">
+    <div class="bottom-inner">
+      <button type="button" id="nav-beranda" onclick="switchTab('beranda')" class="bottom-link active">
+        <svg class="icon"><use href="#i-home"/></svg>
         <span>Beranda</span>
       </button>
-
-      <button id="nav-dompet" onclick="switchTab('dompet')" class="nav-tab-btn">
-        <span class="text-lg leading-none">💳</span>
+      <button type="button" id="nav-dompet" onclick="switchTab('dompet')" class="bottom-link">
+        <svg class="icon"><use href="#i-wallet"/></svg>
         <span>Dompet</span>
       </button>
-
-      <button id="nav-catat" onclick="switchTab('catat')" class="nav-tab-btn nav-tab-catat">
-        <span class="text-lg leading-none">➕</span>
+      <button type="button" id="nav-catat" onclick="switchTab('catat')" class="bottom-link bottom-link-catat">
+        <span class="icon-wrap"><svg class="icon"><use href="#i-plus"/></svg></span>
         <span>Catat</span>
       </button>
-
-      <button id="nav-riwayat" onclick="switchTab('riwayat')" class="nav-tab-btn">
-        <span class="text-lg leading-none">📜</span>
+      <button type="button" id="nav-riwayat" onclick="switchTab('riwayat')" class="bottom-link">
+        <svg class="icon"><use href="#i-list"/></svg>
         <span>Riwayat</span>
       </button>
-
-      <button id="nav-rekap" onclick="switchTab('rekap')" class="nav-tab-btn">
-        <span class="text-lg leading-none">📊</span>
+      <button type="button" id="nav-rekap" onclick="switchTab('rekap')" class="bottom-link">
+        <svg class="icon"><use href="#i-chart"/></svg>
         <span>Rekap</span>
       </button>
     </div>
   </nav>
 
-  <!-- =========================================
-       MODAL DIALOG NEO-BRUTALISM (TANPA ALERT/CONFIRM)
-       ========================================= -->
-  <div
-    id="modalOverlay"
-    class="fixed inset-0 z-[1000] bg-black/60 hidden items-center justify-center p-4"
-    onclick="if(event.target === this) closeModal()"
-  >
-    <div class="neo-card bg-[#FFFDF5] w-full max-w-md overflow-hidden">
-      <div id="modalHeader" class="bg-neo-yellow border-b-[3px] border-[#111111] px-5 py-3.5 flex items-center justify-between">
-        <h3 id="modalTitle" class="font-bold text-lg uppercase">Judul Modal</h3>
-        <button onclick="closeModal()" class="neo-btn-sm bg-white text-[#111111] px-2 py-0.5 text-sm">✕</button>
+  <!-- Modal -->
+  <div id="modalOverlay" class="modal-overlay" onclick="if(event.target === this) closeModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" data-tone="default">
+      <div class="modal-head">
+        <h3 id="modalTitle" class="modal-title">Judul</h3>
+        <button type="button" class="icon-btn" onclick="closeModal()" aria-label="Tutup">
+          <svg class="icon"><use href="#i-x"/></svg>
+        </button>
       </div>
-      <div id="modalBody" class="p-5 space-y-4">
-        <!-- Konten modal dinamis -->
-      </div>
+      <div id="modalBody" class="modal-body"></div>
     </div>
   </div>
 
-  <!-- =========================================
-       TOAST NOTIFICATION CONTAINER
-       ========================================= -->
-  <div id="toastContainer" class="fixed top-16 right-4 z-[1100] flex flex-col gap-2.5 max-w-xs sm:max-w-sm w-full pointer-events-none">
-    <!-- Toast items di-render di sini -->
-  </div>
+  <!-- Toast -->
+  <div id="toastContainer" class="toast-container"></div>
 
-  <!-- =========================================
-       JAVASCRIPT LOGIC (CONTERKU LOCALSTORAGE)
-       ========================================= -->
   <script>
-    // Kunci localStorage ConterKu
+    // =========================================
+    // KONSTANTA & STATE
+    // =========================================
     const STORAGE_KEY_WALLETS = 'conterku_wallets_v1';
     const STORAGE_KEY_TX = 'conterku_transactions_v1';
     const STORAGE_KEY_INIT = 'conterku_initialized_v1';
-    const STORAGE_KEY_LOGO = 'conterku_custom_logo_v1';
 
     // Kunci lama untuk migrasi halus
     const LEGACY_WALLETS_KEY = 'konterku_wallets_v2';
     const LEGACY_TX_KEY = 'konterku_transactions_v2';
 
-    // State aplikasi
     let wallets = [];
     let transactions = [];
-    let customLogoDataUrl = null;
     let statsPeriod = 'today'; // 'today' | 'all'
     let chartMode = '7days';   // '7days' | 'category'
     let currentTab = 'beranda';
     let pendingTxPayload = null;
 
-    // Logo default ConterKu (aset lokal, ikut ter-bundle offline)
-    const DEFAULT_LOGO_SVG = `
-      <img src="assets/logo.png" alt="Logo ConterKu" class="w-full h-full object-cover rounded" />
-    `;
-
-    // Dompet default sesuai brand ConterKu
     const DEFAULT_WALLETS = [
-      { id: 'w_dana', name: 'DANA', balance: 500000, color: '#1D7AFC', textColor: '#FFFFFF', isCash: false, badge: 'E-WALLET' },
-      { id: 'w_gopay', name: 'GoPay', balance: 350000, color: '#22C55E', textColor: '#111111', isCash: false, badge: 'E-WALLET' },
-      { id: 'w_ovo', name: 'OVO', balance: 250000, color: '#7C3AED', textColor: '#FFFFFF', isCash: false, badge: 'E-WALLET' },
-      { id: 'w_shopeepay', name: 'ShopeePay', balance: 300000, color: '#FF4D4D', textColor: '#FFFFFF', isCash: false, badge: 'E-WALLET' },
-      { id: 'w_pulsa', name: 'Server Pulsa', balance: 750000, color: '#FFC700', textColor: '#111111', isCash: false, badge: 'SERVER' },
-      { id: 'w_cash', name: 'Kas Tunai', balance: 400000, color: '#22C55E', textColor: '#111111', isCash: true, badge: 'TUNAI' }
+      { id: 'w_dana', name: 'DANA', balance: 500000, color: '#1D7AFC', isCash: false, badge: 'E-WALLET' },
+      { id: 'w_gopay', name: 'GoPay', balance: 350000, color: '#22C55E', isCash: false, badge: 'E-WALLET' },
+      { id: 'w_ovo', name: 'OVO', balance: 250000, color: '#7C3AED', isCash: false, badge: 'E-WALLET' },
+      { id: 'w_shopeepay', name: 'ShopeePay', balance: 300000, color: '#FF4D4D', isCash: false, badge: 'E-WALLET' },
+      { id: 'w_pulsa', name: 'Server Pulsa', balance: 750000, color: '#F59E0B', isCash: false, badge: 'SERVER' },
+      { id: 'w_cash', name: 'Kas Tunai', balance: 400000, color: '#22C55E', isCash: true, badge: 'TUNAI' }
     ];
 
     // =========================================
-    // NAVIGASI TAB (MOBILE BOTTOM NAVBAR & DESKTOP SIDEBAR)
+    // NAVIGASI TAB
     // =========================================
     function switchTab(tabName) {
       currentTab = tabName;
@@ -1068,96 +2254,17 @@
       const targetPanel = document.getElementById(`panel-${tabName}`);
       if (targetPanel) targetPanel.classList.add('active');
 
-      // Sinkronkan tombol aktif di Mobile Bottom Navbar
-      document.querySelectorAll('.nav-tab-btn').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.bottom-link').forEach((b) => b.classList.remove('active'));
       const targetNav = document.getElementById(`nav-${tabName}`);
       if (targetNav) targetNav.classList.add('active');
 
-      // Sinkronkan tombol aktif di Desktop Left Sidebar
-      document.querySelectorAll('.desktop-nav-btn').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.side-link').forEach((b) => b.classList.remove('active'));
       const targetDesktopNav = document.getElementById(`dnav-${tabName}`);
       if (targetDesktopNav) targetDesktopNav.classList.add('active');
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       if (tabName === 'rekap') renderChart();
-    }
-
-    // =========================================
-    // LOGO KUSTOM (RENDER, UPLOAD & RESET)
-    // =========================================
-    function renderLogo() {
-      const headerBtn = document.getElementById('headerLogoBtn');
-      const desktopBtn = document.getElementById('desktopLogoBtn');
-      const rekapPreview = document.getElementById('rekapLogoPreview');
-
-      const content = customLogoDataUrl
-        ? `<img src="${customLogoDataUrl}" alt="Logo ConterKu" class="w-full h-full object-cover rounded" />`
-        : DEFAULT_LOGO_SVG;
-
-      if (headerBtn) headerBtn.innerHTML = content;
-      if (desktopBtn) desktopBtn.innerHTML = content;
-      if (rekapPreview) rekapPreview.innerHTML = content;
-    }
-
-    function handleLogoUpload(file) {
-      if (!file) return;
-      if (!file.type.startsWith('image/')) {
-        showToast('Pilih file gambar PNG atau JPG!', 'error');
-        return;
-      }
-      if (file.size > 2 * 1024 * 1024) {
-        showToast('Ukuran gambar maksimal 2MB agar muat di localStorage.', 'warning');
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          customLogoDataUrl = ev.target.result;
-          localStorage.setItem(STORAGE_KEY_LOGO, customLogoDataUrl);
-          renderLogo();
-          closeModal();
-          showToast('Logo ConterKu berhasil diperbarui!', 'success');
-        } catch (err) {
-          showToast('Gagal menyimpan logo (ukuran terlalu besar).', 'error');
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function resetLogoToDefault() {
-      customLogoDataUrl = null;
-      localStorage.removeItem(STORAGE_KEY_LOGO);
-      renderLogo();
-      closeModal();
-      showToast('Logo dikembalikan ke default ConterKu.', 'info');
-    }
-
-    function openLogoSettingsModal() {
-      openModal(
-        'Logo Aplikasi ConterKu',
-        `
-          <div class="flex flex-col items-center gap-3">
-            <div class="w-24 h-24 bg-neo-blue border-[3px] border-[#111111] shadow-[4px_4px_0px_#111111] rounded-xl overflow-hidden flex items-center justify-center p-1">
-              ${customLogoDataUrl ? `<img src="${customLogoDataUrl}" alt="Logo ConterKu" class="w-full h-full object-cover rounded" />` : DEFAULT_LOGO_SVG}
-            </div>
-            <p class="text-xs text-center font-medium text-neutral-700">
-              Unggah gambar logo PNG/JPG Anda agar tampil permanen di header &amp; sidebar.
-            </p>
-          </div>
-          <div class="flex flex-col gap-2 pt-2">
-            <label class="neo-btn bg-neo-yellow py-2.5 text-sm cursor-pointer">
-              🖼️ Pilih File Logo (PNG/JPG)
-              <input type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handleLogoUpload(this.files[0])" />
-            </label>
-            <button onclick="resetLogoToDefault()" class="neo-btn bg-neo-white py-2 text-sm">
-              ↺ Reset ke Logo Default
-            </button>
-          </div>
-        `,
-        'bg-neo-yellow'
-      );
     }
 
     // =========================================
@@ -1212,54 +2319,70 @@
         .replace(/'/g, '&#039;');
     }
 
+    function svgIcon(name, extraClass = '') {
+      return `<svg class="icon ${extraClass}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+    }
+
+    function statusPill(status) {
+      if (status === 'kasbon') return '<span class="pill pill-warning">Kasbon</span>';
+      if (status === 'lunas_tunai') return '<span class="pill pill-success">Lunas tunai</span>';
+      return '<span class="pill pill-info">Transfer</span>';
+    }
+
+    function walletKind(w) {
+      if (w.isCash) return 'Kas tunai';
+      if (w.badge === 'SERVER') return 'Server pulsa';
+      if (w.badge === 'CUSTOM') return 'Dompet';
+      return 'E-wallet';
+    }
+
     // =========================================
-    // TOAST & MODAL NEO-BRUTALISM
+    // TOAST & MODAL
     // =========================================
     function showToast(message, type = 'success') {
       const container = document.getElementById('toastContainer');
-      const styles = {
-        success: 'bg-neo-mint text-[#111111]',
-        info: 'bg-neo-blue text-white',
-        warning: 'bg-neo-yellow text-[#111111]',
-        error: 'bg-neo-danger text-white'
+      const iconMap = {
+        success: 'check',
+        info: 'info',
+        warning: 'alert',
+        error: 'alert'
       };
-      const icons = { success: '✅', info: 'ℹ️', warning: '⚡', error: '⚠️' };
+      const safeType = ['success', 'info', 'warning', 'error'].includes(type) ? type : 'warning';
 
       const toast = document.createElement('div');
-      toast.className = `toast-enter pointer-events-auto ${styles[type] || styles.warning} border-[3px] border-[#111111] shadow-[4px_4px_0px_#111111] rounded-md px-4 py-3 flex items-center justify-between gap-3`;
+      toast.className = `toast toast-${safeType}`;
       toast.innerHTML = `
-        <div class="flex items-center gap-2 font-bold text-sm">
-          <span>${icons[type] || '🔔'}</span>
-          <span>${escapeHTML(message)}</span>
-        </div>
-        <button class="font-bold text-xs border-2 border-[#111111] bg-white text-[#111111] px-1.5 py-0.5 rounded" onclick="this.parentElement.remove()">✕</button>
+        <span class="toast-icon">${svgIcon(iconMap[safeType] || 'info')}</span>
+        <span class="toast-text">${escapeHTML(message)}</span>
+        <button type="button" class="toast-close" onclick="this.parentElement.remove()" aria-label="Tutup">
+          ${svgIcon('x')}
+        </button>
       `;
 
       container.appendChild(toast);
       setTimeout(() => {
         if (toast.parentElement) {
           toast.style.opacity = '0';
-          toast.style.transform = 'translateX(120%)';
+          toast.style.transform = 'translateY(-6px)';
           toast.style.transition = 'all 0.2s ease';
           setTimeout(() => toast.remove(), 220);
         }
       }, 3000);
     }
 
-    function openModal(title, bodyHTML, headerBg = 'bg-neo-yellow') {
+    function openModal(title, bodyHTML, tone = 'default') {
       const overlay = document.getElementById('modalOverlay');
-      const header = document.getElementById('modalHeader');
+      const modal = overlay.querySelector('.modal');
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalBody').innerHTML = bodyHTML;
-      header.className = `${headerBg} border-b-[3px] border-[#111111] px-5 py-3.5 flex items-center justify-between`;
-      overlay.classList.remove('hidden');
-      overlay.classList.add('flex');
+      modal.dataset.tone = tone;
+      overlay.classList.add('is-open');
     }
 
     function closeModal() {
       const overlay = document.getElementById('modalOverlay');
-      overlay.classList.add('hidden');
-      overlay.classList.remove('flex');
+      overlay.classList.remove('is-open');
+      document.getElementById('modalBody').innerHTML = '';
     }
 
     // =========================================
@@ -1271,7 +2394,7 @@
         localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(transactions));
         localStorage.setItem(STORAGE_KEY_INIT, 'true');
       } catch (err) {
-        showToast('Gagal menyimpan data ke localStorage!', 'error');
+        showToast('Gagal menyimpan data ke penyimpanan!', 'error');
       }
     }
 
@@ -1356,7 +2479,6 @@
 
     function loadData() {
       try {
-        customLogoDataUrl = localStorage.getItem(STORAGE_KEY_LOGO) || null;
         const isInit = localStorage.getItem(STORAGE_KEY_INIT);
         const savedWallets = localStorage.getItem(STORAGE_KEY_WALLETS);
         const savedTx = localStorage.getItem(STORAGE_KEY_TX);
@@ -1365,7 +2487,6 @@
           wallets = savedWallets ? JSON.parse(savedWallets) : JSON.parse(JSON.stringify(DEFAULT_WALLETS));
           transactions = (savedTx ? JSON.parse(savedTx) : []).map(normalizeTx);
         } else {
-          // Migrasi halus dari versi sebelumnya jika ada
           const legacyWallets = localStorage.getItem(LEGACY_WALLETS_KEY);
           const legacyTx = localStorage.getItem(LEGACY_TX_KEY);
 
@@ -1389,10 +2510,9 @@
     }
 
     // =========================================
-    // RENDER SEMUA KOMPONEN UI
+    // RENDER SEMUA KOMPONEN
     // =========================================
     function renderAll() {
-      renderLogo();
       renderStats();
       renderRecentTx();
       renderWallets();
@@ -1401,22 +2521,15 @@
       renderChart();
     }
 
-    // 1. Dashboard Statistik
     function setStatsPeriod(period) {
       statsPeriod = period;
       const btnToday = document.getElementById('filterTodayBtn');
       const btnAll = document.getElementById('filterAllBtn');
-
-      if (period === 'today') {
-        btnToday.className = 'px-3.5 py-1.5 text-xs sm:text-sm font-bold bg-neo-yellow border-r-[3px] border-[#111111] transition-colors';
-        btnAll.className = 'px-3.5 py-1.5 text-xs sm:text-sm font-bold bg-white hover:bg-neutral-100 transition-colors';
-      } else {
-        btnToday.className = 'px-3.5 py-1.5 text-xs sm:text-sm font-bold bg-white hover:bg-neutral-100 border-r-[3px] border-[#111111] transition-colors';
-        btnAll.className = 'px-3.5 py-1.5 text-xs sm:text-sm font-bold bg-neo-yellow transition-colors';
-      }
+      btnToday.classList.toggle('active', period === 'today');
+      btnAll.classList.toggle('active', period === 'all');
 
       document.querySelectorAll('.period-label').forEach((el) => {
-        el.textContent = period === 'today' ? 'Hari Ini' : 'Semua';
+        el.textContent = period === 'today' ? 'Hari ini' : 'Semua';
       });
 
       renderStats();
@@ -1445,19 +2558,18 @@
       const totalKasbon = kasbonList.reduce((sum, t) => sum + Number(t.jual || 0), 0);
 
       document.getElementById('statTotalWallet').textContent = formatRupiah(totalDigital);
-      document.getElementById('statCashInfo').textContent = `Kas Tunai: ${formatRupiah(totalCash)}`;
+      document.getElementById('statCashInfo').textContent = `Kas tunai ${formatRupiah(totalCash)}`;
       document.getElementById('statTotalSales').textContent = formatRupiah(totalSales);
-      document.getElementById('statSalesCount').textContent = `${filteredTx.length} transaksi tercatat`;
+      document.getElementById('statSalesCount').textContent = `${filteredTx.length} transaksi`;
       document.getElementById('statTotalProfit').textContent = formatRupiah(totalProfit);
-      document.getElementById('statProfitMargin').textContent = `Margin rata-rata: ${marginPct}%`;
+      document.getElementById('statProfitMargin').textContent = `Margin ${marginPct}%`;
       document.getElementById('statTotalKasbon').textContent = formatRupiah(totalKasbon);
-      document.getElementById('statKasbonCount').textContent = `${kasbonList.length} transaksi belum lunas`;
+      document.getElementById('statKasbonCount').textContent = `${kasbonList.length} belum lunas`;
 
-      // Perbarui ringkasan cepat pada Desktop Sidebar
       const sidebarTotal = document.getElementById('sidebarTotalBalance');
       const sidebarSub = document.getElementById('sidebarSubBalance');
       if (sidebarTotal) sidebarTotal.textContent = formatRupiah(totalDigital + totalCash);
-      if (sidebarSub) sidebarSub.textContent = `Digital: ${formatRupiah(totalDigital)} • Tunai: ${formatRupiah(totalCash)}`;
+      if (sidebarSub) sidebarSub.textContent = `Digital ${formatRupiah(totalDigital)} · Tunai ${formatRupiah(totalCash)}`;
     }
 
     function renderRecentTx() {
@@ -1468,8 +2580,10 @@
 
       if (sorted.length === 0) {
         container.innerHTML = `
-          <div class="p-6 text-center text-sm font-bold text-neutral-600">
-            Belum ada transaksi. Klik tombol ➕ Catat untuk memulai!
+          <div class="empty-state">
+            ${svgIcon('receipt')}
+            <div class="empty-title">Belum ada transaksi</div>
+            <div class="empty-sub">Mulai catat transaksi pertama Anda.</div>
           </div>
         `;
         return;
@@ -1477,24 +2591,20 @@
 
       container.innerHTML = sorted
         .map((t) => {
-          const badge = t.status === 'kasbon'
-            ? `<span class="neo-badge bg-neo-danger">KASBON</span>`
-            : `<span class="neo-badge bg-neo-mint">LUNAS</span>`;
-
           return `
-            <div class="p-3.5 flex items-center justify-between gap-3 hover:bg-[#FFFBEB]">
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="font-mono-num text-[11px] font-bold text-neutral-500">${formatShortDate(t.date)}</span>
-                  <span class="neo-badge bg-neo-purple">${escapeHTML(t.category)}</span>
-                  ${badge}
+            <div class="list-row">
+              <div class="list-main">
+                <div class="list-meta">
+                  <span class="mono">${formatShortDate(t.date)}</span>
+                  <span>${escapeHTML(t.category)}</span>
+                  ${statusPill(t.status)}
                 </div>
-                <div class="font-bold text-sm truncate mt-1">${escapeHTML(t.product)}</div>
-                ${t.customer ? `<div class="text-xs text-neutral-600 truncate">${escapeHTML(t.customer)}</div>` : ''}
+                <div class="list-title">${escapeHTML(t.product)}</div>
+                ${t.customer ? `<div class="list-sub">${escapeHTML(t.customer)}</div>` : ''}
               </div>
-              <div class="text-right shrink-0">
-                <div class="font-mono-num font-extrabold text-sm">${formatRupiah(t.jual)}</div>
-                <div class="font-mono-num text-xs font-bold text-green-700">+${formatRupiah(t.profit)}</div>
+              <div class="list-end">
+                <div class="mono list-amount">${formatRupiah(t.jual)}</div>
+                <div class="mono list-profit ${t.profit < 0 ? 'amount-negative' : ''}">${t.profit >= 0 ? '+' : ''}${formatRupiah(t.profit)}</div>
               </div>
             </div>
           `;
@@ -1502,57 +2612,51 @@
         .join('');
     }
 
-    // 2. Render Kartu Dompet (Dengan Tombol Hapus 1 Dompet & Proteksi Kas Tunai)
+    // =========================================
+    // DOMPET
+    // =========================================
     function renderWallets() {
       const grid = document.getElementById('walletGrid');
       grid.innerHTML = '';
 
+      if (wallets.length === 0) {
+        grid.innerHTML = `
+          <div class="card empty-state" style="grid-column:1/-1">
+            ${svgIcon('wallet')}
+            <div class="empty-title">Belum ada dompet</div>
+            <div class="empty-sub">Tambahkan dompet atau kas untuk mulai mencatat.</div>
+          </div>
+        `;
+        return;
+      }
+
       wallets.forEach((w) => {
         const card = document.createElement('div');
-        card.className = 'neo-card-sm p-4 flex flex-col justify-between bg-white relative';
+        card.className = 'wallet-card';
 
         const topRight = w.isCash
-          ? `<span class="neo-badge bg-neo-yellow">🔒 WAJIB</span>`
-          : `<button
-               onclick="openDeleteWalletModal('${w.id}')"
-               class="neo-btn-sm bg-neo-danger px-2.5 py-1 text-xs"
-               title="Hapus Dompet ${escapeHTML(w.name)}"
-             >
-               🗑️ Hapus
-             </button>`;
+          ? '<span class="pill pill-neutral">Wajib</span>'
+          : `<button type="button" onclick="openDeleteWalletModal('${w.id}')" class="icon-btn icon-btn-danger" title="Hapus dompet ${escapeHTML(w.name)}" aria-label="Hapus dompet ${escapeHTML(w.name)}">${svgIcon('trash')}</button>`;
 
-        const textColor = w.textColor || (w.color === '#FFC700' || w.color === '#22C55E' || w.color === '#FFFFFF' ? '#111111' : '#FFFFFF');
+        const dotColor = w.color || '#A1A1AA';
 
         card.innerHTML = `
           <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span
-                class="neo-badge"
-                style="background-color: ${w.color || '#FFC700'}; color: ${textColor};"
-              >
-                ${escapeHTML(w.badge || (w.isCash ? 'TUNAI' : 'DOMPET'))}
-              </span>
+            <div class="wallet-head">
+              <div class="wallet-id">
+                <span class="wallet-dot" style="background-color:${dotColor}"></span>
+                <div>
+                  <div class="wallet-name">${escapeHTML(w.name)}</div>
+                  <div class="wallet-kind">${escapeHTML(walletKind(w))}</div>
+                </div>
+              </div>
               ${topRight}
             </div>
-            <h3 class="font-bold text-lg leading-tight">${escapeHTML(w.name)}</h3>
-            <div class="font-mono-num text-xl sm:text-2xl font-extrabold mt-1.5 break-words ${w.balance < 0 ? 'text-red-600' : 'text-[#111111]'}">
-              ${formatRupiah(w.balance)}
-            </div>
+            <div class="wallet-balance mono ${w.balance < 0 ? 'is-negative' : ''}">${formatRupiah(w.balance)}</div>
           </div>
-
-          <div class="flex items-center gap-2 mt-4 pt-3 border-t-2 border-dashed border-[#111111]/30">
-            <button
-              onclick="openTopUpModal('${w.id}')"
-              class="neo-btn-sm bg-neo-mint flex-1 py-1.5 text-xs"
-            >
-              + Top Up
-            </button>
-            <button
-              onclick="openEditWalletModal('${w.id}')"
-              class="neo-btn-sm bg-neo-yellow px-3 py-1.5 text-xs"
-            >
-              ✏️ Edit
-            </button>
+          <div class="wallet-actions">
+            <button type="button" class="btn btn-soft btn-sm" onclick="openTopUpModal('${w.id}')">Top up</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="openEditWalletModal('${w.id}')">Edit</button>
           </div>
         `;
         grid.appendChild(card);
@@ -1560,7 +2664,6 @@
     }
 
     function renderWalletSelects() {
-      // Dropdown Sumber Saldo di tab Catat
       const txSelect = document.getElementById('txWallet');
       const prevTxVal = txSelect.value;
       txSelect.innerHTML = '';
@@ -1575,10 +2678,9 @@
         txSelect.value = prevTxVal;
       }
 
-      // Dropdown Filter Dompet di tab Riwayat
       const filterSelect = document.getElementById('filterWallet');
       const prevFilterVal = filterSelect.value;
-      filterSelect.innerHTML = `<option value="all">Semua Dompet</option>`;
+      filterSelect.innerHTML = '<option value="all">Semua dompet</option>';
       wallets.forEach((w) => {
         const opt = document.createElement('option');
         opt.value = w.id;
@@ -1590,7 +2692,9 @@
       }
     }
 
-    // 3. Render Riwayat Transaksi (Desktop Table + Mobile Card List)
+    // =========================================
+    // RIWAYAT TRANSAKSI
+    // =========================================
     function renderTransactions() {
       const tbody = document.getElementById('txTableBody');
       const mobileList = document.getElementById('txMobileList');
@@ -1617,67 +2721,53 @@
       });
 
       filtered.sort((a, b) => (b.date !== a.date ? b.date.localeCompare(a.date) : b.id.localeCompare(a.id)));
-      document.getElementById('txCountBadge').textContent = `${filtered.length} Data`;
+      document.getElementById('txCountBadge').textContent = `${filtered.length} data`;
 
       if (filtered.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="8" class="text-center py-10">
-              <div class="font-bold text-base">Belum ada transaksi yang cocok 📭</div>
-              <p class="text-xs text-neutral-600 mt-1">Catat transaksi baru di tab ➕ Catat atau ubah filter pencarian.</p>
+            <td colspan="8">
+              <div class="empty-state">
+                ${svgIcon('receipt')}
+                <div class="empty-title">Belum ada transaksi yang cocok</div>
+                <div class="empty-sub">Catat transaksi baru atau ubah filter pencarian.</div>
+              </div>
             </td>
           </tr>
         `;
         if (mobileList) {
           mobileList.innerHTML = `
-            <div class="neo-card-sm p-6 text-center bg-white">
-              <div class="font-bold text-sm">Belum ada transaksi yang cocok 📭</div>
-              <p class="text-xs text-neutral-600 mt-1">Catat transaksi baru di tab ➕ Catat atau ubah filter pencarian.</p>
+            <div class="empty-state">
+              ${svgIcon('receipt')}
+              <div class="empty-title">Belum ada transaksi yang cocok</div>
+              <div class="empty-sub">Catat transaksi baru atau ubah filter pencarian.</div>
             </div>
           `;
         }
         return;
       }
 
-      // Render baris tabel Desktop (>= 768px)
       tbody.innerHTML = filtered
         .map((t) => {
           const isKasbon = t.status === 'kasbon';
-          const statusBadge = isKasbon
-            ? `<span class="neo-badge bg-neo-danger">KASBON</span>`
-            : t.status === 'lunas_tunai'
-            ? `<span class="neo-badge bg-neo-mint">LUNAS TUNAI</span>`
-            : `<span class="neo-badge bg-neo-blue">TRANSFER</span>`;
-
-          const profitClass = t.profit >= 0 ? 'bg-neo-mint text-[#111111]' : 'bg-neo-danger text-white';
-
+          const profitClass = t.profit >= 0 ? 'amount-positive' : 'amount-negative';
           return `
             <tr>
-              <td class="font-mono-num text-xs font-bold whitespace-nowrap">${formatShortDate(t.date)}</td>
-              <td><span class="neo-badge bg-neo-purple whitespace-nowrap">${escapeHTML(t.category)}</span></td>
+              <td class="mono muted">${formatShortDate(t.date)}</td>
+              <td><span class="pill pill-neutral">${escapeHTML(t.category)}</span></td>
               <td>
-                <div class="font-bold text-sm leading-snug">${escapeHTML(t.product)}</div>
-                ${t.customer ? `<div class="text-xs font-medium text-neutral-700">${escapeHTML(t.customer)}</div>` : ''}
-                <div class="text-[11px] font-medium text-neutral-500 mt-0.5">Sumber: <span class="font-bold text-[#111111]">${escapeHTML(t.walletName)}</span></div>
+                <div class="cell-title">${escapeHTML(t.product)}</div>
+                ${t.customer ? `<div class="cell-sub">${escapeHTML(t.customer)}</div>` : ''}
+                <div class="cell-sub">Sumber: <span class="strong">${escapeHTML(t.walletName)}</span></div>
               </td>
-              <td class="font-mono-num text-sm text-right whitespace-nowrap">${formatRupiah(t.modal)}</td>
-              <td class="font-mono-num text-sm font-bold text-right whitespace-nowrap">${formatRupiah(t.jual)}</td>
-              <td class="font-mono-num text-sm font-extrabold text-right whitespace-nowrap">
-                <span class="px-2 py-0.5 rounded border-2 border-[#111111] ${profitClass}">
-                  ${t.profit >= 0 ? '+' : ''}${formatRupiah(t.profit)}
-                </span>
-              </td>
-              <td class="text-center whitespace-nowrap">${statusBadge}</td>
-              <td class="text-center whitespace-nowrap">
-                <div class="inline-flex items-center gap-1.5">
-                  ${
-                    isKasbon
-                      ? `<button onclick="openLunasiModal('${t.id}')" class="neo-btn-sm bg-neo-mint px-2.5 py-1 text-xs">✓ Lunasi</button>`
-                      : ''
-                  }
-                  <button onclick="openDeleteTxModal('${t.id}')" class="neo-btn-sm bg-neo-danger px-2.5 py-1 text-xs" title="Hapus 1 transaksi ini">
-                    🗑️ Hapus
-                  </button>
+              <td class="num mono">${formatRupiah(t.modal)}</td>
+              <td class="num mono strong">${formatRupiah(t.jual)}</td>
+              <td class="num mono ${profitClass}"><strong>${t.profit >= 0 ? '+' : ''}${formatRupiah(t.profit)}</strong></td>
+              <td>${statusPill(t.status)}</td>
+              <td class="actions">
+                <div style="display:inline-flex;align-items:center;gap:6px">
+                  ${isKasbon ? `<button type="button" class="btn btn-soft btn-sm" onclick="openLunasiModal('${t.id}')">${svgIcon('check')}Lunasi</button>` : ''}
+                  <button type="button" class="icon-btn icon-btn-danger" onclick="openDeleteTxModal('${t.id}')" title="Hapus transaksi" aria-label="Hapus transaksi">${svgIcon('trash')}</button>
                 </div>
               </td>
             </tr>
@@ -1685,65 +2775,41 @@
         })
         .join('');
 
-      // Render kartu ringkas Mobile (< 768px) agar tidak perlu scroll horizontal
       if (mobileList) {
         mobileList.innerHTML = filtered
           .map((t) => {
             const isKasbon = t.status === 'kasbon';
-            const statusBadge = isKasbon
-              ? `<span class="neo-badge bg-neo-danger text-[10px]">KASBON</span>`
-              : t.status === 'lunas_tunai'
-              ? `<span class="neo-badge bg-neo-mint text-[10px]">LUNAS TUNAI</span>`
-              : `<span class="neo-badge bg-neo-blue text-[10px]">TRANSFER</span>`;
-
-            const profitClass = t.profit >= 0 ? 'bg-neo-mint text-[#111111]' : 'bg-neo-danger text-white';
-
+            const profitClass = t.profit >= 0 ? 'amount-positive' : 'amount-negative';
             return `
-              <div class="neo-card-sm p-3.5 bg-white space-y-2.5">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="font-mono-num text-[11px] font-bold bg-[#FFFDF5] border border-[#111111] px-1.5 py-0.5 rounded">
-                      ${formatShortDate(t.date)}
-                    </span>
-                    <span class="neo-badge bg-neo-purple text-[10px]">${escapeHTML(t.category)}</span>
+              <div class="tx-card">
+                <div class="tx-card-head">
+                  <div class="tx-card-meta">
+                    <span class="mono muted">${formatShortDate(t.date)}</span>
+                    <span class="pill pill-neutral">${escapeHTML(t.category)}</span>
                   </div>
-                  ${statusBadge}
+                  ${statusPill(t.status)}
                 </div>
-
-                <div>
-                  <div class="font-bold text-sm leading-snug break-words">${escapeHTML(t.product)}</div>
-                  ${t.customer ? `<div class="text-xs font-medium text-neutral-700 mt-0.5 break-words">${escapeHTML(t.customer)}</div>` : ''}
-                  <div class="text-[11px] font-medium text-neutral-500 mt-0.5">
-                    Sumber: <span class="font-bold text-[#111111]">${escapeHTML(t.walletName)}</span>
-                  </div>
+                <div class="tx-card-title">${escapeHTML(t.product)}</div>
+                <div class="tx-card-sub">
+                  ${t.customer ? `${escapeHTML(t.customer)} · ` : ''}Sumber: ${escapeHTML(t.walletName)}
                 </div>
-
-                <div class="grid grid-cols-3 gap-1.5 bg-[#FFFDF5] border-2 border-[#111111] rounded p-2 text-center">
-                  <div class="min-w-0">
-                    <span class="block text-[10px] font-bold uppercase text-neutral-500">Modal</span>
-                    <span class="font-mono-num text-xs font-bold block truncate">${formatRupiah(t.modal)}</span>
+                <div class="tx-card-grid">
+                  <div>
+                    <span class="eyebrow">Modal</span>
+                    <span class="mono">${formatRupiah(t.modal)}</span>
                   </div>
-                  <div class="min-w-0 border-x border-[#111111]/20 px-1">
-                    <span class="block text-[10px] font-bold uppercase text-neutral-500">Jual</span>
-                    <span class="font-mono-num text-xs font-extrabold block truncate">${formatRupiah(t.jual)}</span>
+                  <div>
+                    <span class="eyebrow">Jual</span>
+                    <span class="mono">${formatRupiah(t.jual)}</span>
                   </div>
-                  <div class="min-w-0">
-                    <span class="block text-[10px] font-bold uppercase text-neutral-500">Untung</span>
-                    <span class="font-mono-num text-xs font-extrabold inline-block px-1.5 rounded border border-[#111111] ${profitClass} max-w-full truncate">
-                      ${t.profit >= 0 ? '+' : ''}${formatRupiah(t.profit)}
-                    </span>
+                  <div>
+                    <span class="eyebrow">Untung</span>
+                    <span class="mono ${profitClass}">${t.profit >= 0 ? '+' : ''}${formatRupiah(t.profit)}</span>
                   </div>
                 </div>
-
-                <div class="flex items-center justify-end gap-2 pt-0.5">
-                  ${
-                    isKasbon
-                      ? `<button onclick="openLunasiModal('${t.id}')" class="neo-btn-sm bg-neo-mint flex-1 py-2 text-xs">✓ Lunasi Kasbon</button>`
-                      : ''
-                  }
-                  <button onclick="openDeleteTxModal('${t.id}')" class="neo-btn-sm bg-neo-danger ${isKasbon ? 'px-3.5' : 'w-full'} py-2 text-xs">
-                    🗑️ Hapus Transaksi
-                  </button>
+                <div class="tx-card-actions">
+                  ${isKasbon ? `<button type="button" class="btn btn-soft btn-sm" onclick="openLunasiModal('${t.id}')">${svgIcon('check')}Lunasi</button>` : ''}
+                  <button type="button" class="btn btn-danger-ghost btn-sm" onclick="openDeleteTxModal('${t.id}')">${svgIcon('trash')}Hapus</button>
                 </div>
               </div>
             `;
@@ -1752,19 +2818,15 @@
       }
     }
 
-    // 4. Render Grafik Rekap Neo-Brutalism
+    // =========================================
+    // GRAFIK REKAP
+    // =========================================
     function setChartMode(mode) {
       chartMode = mode;
       const tab7 = document.getElementById('chartTab7Days');
       const tabCat = document.getElementById('chartTabCategory');
-
-      if (mode === '7days') {
-        tab7.className = 'px-3 py-1 text-xs font-bold bg-neo-blue border-r-2 border-[#111111]';
-        tabCat.className = 'px-3 py-1 text-xs font-bold bg-white text-[#111111]';
-      } else {
-        tab7.className = 'px-3 py-1 text-xs font-bold bg-white text-[#111111] border-r-2 border-[#111111]';
-        tabCat.className = 'px-3 py-1 text-xs font-bold bg-neo-blue';
-      }
+      tab7.classList.toggle('active', mode === '7days');
+      tabCat.classList.toggle('active', mode === 'category');
       renderChart();
     }
 
@@ -1777,7 +2839,7 @@
           const dateStr = getOffsetDateString(i);
           const dayTx = transactions.filter((t) => t.date === dateStr);
           items.push({
-            label: i === 0 ? 'Hari Ini' : formatShortDate(dateStr),
+            label: i === 0 ? 'Hari ini' : formatShortDate(dateStr),
             sales: dayTx.reduce((s, t) => s + Number(t.jual || 0), 0),
             profit: dayTx.reduce((s, t) => s + Number(t.profit || 0), 0)
           });
@@ -1798,9 +2860,10 @@
 
       if (items.every((x) => x.sales === 0 && x.profit === 0)) {
         container.innerHTML = `
-          <div class="border-2 border-dashed border-[#111111] rounded p-6 text-center bg-[#FFFDF5]">
-            <p class="font-bold text-sm">Belum ada data untuk grafik</p>
-            <p class="text-xs text-neutral-600 mt-1">Mulai catat transaksi untuk melihat perbandingan Omzet &amp; Laba.</p>
+          <div class="empty-state">
+            ${svgIcon('chart')}
+            <div class="empty-title">Belum ada data untuk grafik</div>
+            <div class="empty-sub">Mulai catat transaksi untuk melihat omzet dan laba.</div>
           </div>
         `;
         return;
@@ -1813,19 +2876,17 @@
 
           return `
             <div>
-              <div class="flex items-center justify-between text-xs font-bold mb-1 gap-2">
+              <div class="chart-row-head">
                 <span>${escapeHTML(item.label)}</span>
-                <span class="font-mono-num text-[11px] text-right">
-                  ${formatRupiah(item.sales)} <span class="text-green-700">(+${formatRupiah(item.profit)})</span>
+                <span class="chart-row-value mono">
+                  ${formatRupiah(item.sales)} <span class="${item.profit >= 0 ? 'amount-positive' : 'amount-negative'}">(${item.profit >= 0 ? '+' : ''}${formatRupiah(item.profit)})</span>
                 </span>
               </div>
-              <div class="space-y-1">
-                <div class="w-full h-3.5 bg-neutral-100 border-2 border-[#111111] rounded-sm overflow-hidden">
-                  <div class="h-full bg-neo-yellow border-r-2 border-[#111111] transition-all duration-300" style="width: ${salesPct}%"></div>
-                </div>
-                <div class="w-full h-2.5 bg-neutral-100 border-2 border-[#111111] rounded-sm overflow-hidden">
-                  <div class="h-full bg-neo-mint border-r-2 border-[#111111] transition-all duration-300" style="width: ${profitPct}%"></div>
-                </div>
+              <div class="bar-track">
+                <div class="bar bar-sales" style="width:${salesPct}%"></div>
+              </div>
+              <div class="bar-track">
+                <div class="bar bar-profit" style="width:${profitPct}%"></div>
               </div>
             </div>
           `;
@@ -1834,39 +2895,39 @@
     }
 
     // =========================================
-    // AKSI DOMPET (TOP UP, EDIT, TAMBAH, HAPUS 1 DOMPET)
+    // AKSI DOMPET
     // =========================================
     function openTopUpModal(walletId) {
       const w = wallets.find((x) => x.id === walletId);
       if (!w) return;
 
       openModal(
-        `Top Up ${w.name}`,
+        `Top up ${w.name}`,
         `
-          <p class="text-sm font-medium">Saldo saat ini: <span class="font-mono-num font-bold">${formatRupiah(w.balance)}</span></p>
-          <div>
-            <label class="block text-xs font-bold uppercase mb-1.5">Nominal Top Up (Rp)</label>
-            <input type="number" id="modalTopUpAmount" class="neo-input font-mono-num" placeholder="100000" min="1" step="1000" autofocus />
+          <p class="modal-text">Saldo saat ini <span class="mono strong">${formatRupiah(w.balance)}</span></p>
+          <div class="field">
+            <label class="field-label" for="modalTopUpAmount">Nominal top up (Rp)</label>
+            <input type="number" id="modalTopUpAmount" class="input mono" placeholder="100000" min="1" step="1000" autofocus />
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="document.getElementById('modalTopUpAmount').value=50000" class="neo-btn-sm bg-white px-2.5 py-1 text-xs font-mono-num">+50k</button>
-            <button type="button" onclick="document.getElementById('modalTopUpAmount').value=100000" class="neo-btn-sm bg-white px-2.5 py-1 text-xs font-mono-num">+100k</button>
-            <button type="button" onclick="document.getElementById('modalTopUpAmount').value=250000" class="neo-btn-sm bg-white px-2.5 py-1 text-xs font-mono-num">+250k</button>
-            <button type="button" onclick="document.getElementById('modalTopUpAmount').value=500000" class="neo-btn-sm bg-white px-2.5 py-1 text-xs font-mono-num">+500k</button>
+          <div class="chip-row">
+            <button type="button" onclick="document.getElementById('modalTopUpAmount').value=50000" class="chip mono">+50k</button>
+            <button type="button" onclick="document.getElementById('modalTopUpAmount').value=100000" class="chip mono">+100k</button>
+            <button type="button" onclick="document.getElementById('modalTopUpAmount').value=250000" class="chip mono">+250k</button>
+            <button type="button" onclick="document.getElementById('modalTopUpAmount').value=500000" class="chip mono">+500k</button>
           </div>
-          <div class="flex justify-end gap-2 pt-2">
-            <button onclick="closeModal()" class="neo-btn-sm bg-white px-4 py-2 text-sm">Batal</button>
-            <button onclick="submitTopUp('${w.id}')" class="neo-btn-sm bg-neo-mint px-4 py-2 text-sm">Simpan Top Up</button>
+          <div class="modal-actions">
+            <button type="button" onclick="closeModal()" class="btn btn-ghost">Batal</button>
+            <button type="button" onclick="submitTopUp('${w.id}')" class="btn btn-primary">Simpan</button>
           </div>
         `,
-        'bg-neo-mint'
+        'success'
       );
     }
 
     function submitTopUp(walletId) {
       const amount = Number(document.getElementById('modalTopUpAmount').value);
       if (!amount || amount <= 0) {
-        showToast('Masukkan nominal top up yang valid!', 'error');
+        showToast('Masukkan nominal top up yang valid.', 'error');
         return;
       }
       const w = wallets.find((x) => x.id === walletId);
@@ -1884,22 +2945,22 @@
       if (!w) return;
 
       openModal(
-        `Edit Dompet: ${w.name}`,
+        `Edit ${w.name}`,
         `
-          <div>
-            <label class="block text-xs font-bold uppercase mb-1.5">Nama Dompet</label>
-            <input type="text" id="modalEditWalletName" class="neo-input" value="${escapeHTML(w.name)}" ${w.isCash ? 'readonly' : ''} />
+          <div class="field">
+            <label class="field-label" for="modalEditWalletName">Nama dompet</label>
+            <input type="text" id="modalEditWalletName" class="input" value="${escapeHTML(w.name)}" ${w.isCash ? 'readonly' : ''} />
           </div>
-          <div>
-            <label class="block text-xs font-bold uppercase mb-1.5">Saldo Aktual Sekarang (Rp)</label>
-            <input type="number" id="modalEditWalletBalance" class="neo-input font-mono-num" value="${w.balance}" />
+          <div class="field">
+            <label class="field-label" for="modalEditWalletBalance">Saldo aktual (Rp)</label>
+            <input type="number" id="modalEditWalletBalance" class="input mono" value="${w.balance}" />
           </div>
-          <div class="flex justify-end gap-2 pt-2">
-            <button onclick="closeModal()" class="neo-btn-sm bg-white px-4 py-2 text-sm">Batal</button>
-            <button onclick="submitEditWallet('${w.id}')" class="neo-btn-sm bg-neo-yellow px-4 py-2 text-sm">Simpan Perubahan</button>
+          <div class="modal-actions">
+            <button type="button" onclick="closeModal()" class="btn btn-ghost">Batal</button>
+            <button type="button" onclick="submitEditWallet('${w.id}')" class="btn btn-primary">Simpan</button>
           </div>
         `,
-        'bg-neo-yellow'
+        'default'
       );
     }
 
@@ -1907,7 +2968,7 @@
       const name = document.getElementById('modalEditWalletName').value.trim();
       const balance = Number(document.getElementById('modalEditWalletBalance').value);
       if (!name || isNaN(balance)) {
-        showToast('Nama dan saldo harus valid!', 'error');
+        showToast('Nama dan saldo harus valid.', 'error');
         return;
       }
       const w = wallets.find((x) => x.id === walletId);
@@ -1923,32 +2984,33 @@
 
     function openAddWalletModal() {
       openModal(
-        'Tambah Dompet Baru',
+        'Tambah dompet',
         `
-          <div>
-            <label class="block text-xs font-bold uppercase mb-1.5">Nama Dompet / Bank / Server</label>
-            <input type="text" id="newWalletName" class="neo-input" placeholder="Contoh: SeaBank / LinkAja / Digipos" />
+          <div class="field">
+            <label class="field-label" for="newWalletName">Nama dompet / bank / server</label>
+            <input type="text" id="newWalletName" class="input" placeholder="Contoh: SeaBank / LinkAja / Digipos" />
           </div>
-          <div>
-            <label class="block text-xs font-bold uppercase mb-1.5">Saldo Awal (Rp)</label>
-            <input type="number" id="newWalletBalance" class="neo-input font-mono-num" value="0" />
+          <div class="field">
+            <label class="field-label" for="newWalletBalance">Saldo awal (Rp)</label>
+            <input type="number" id="newWalletBalance" class="input mono" value="0" />
           </div>
-          <div>
-            <label class="block text-xs font-bold uppercase mb-1.5">Warna Kartu</label>
-            <select id="newWalletColor" class="neo-input">
-              <option value="#1D7AFC">Biru Elektrik</option>
-              <option value="#FFC700">Kuning Emas</option>
-              <option value="#22C55E">Hijau Mint</option>
-              <option value="#7C3AED">Ungu OVO</option>
-              <option value="#FF4D4D">Merah Coral</option>
+          <div class="field">
+            <label class="field-label" for="newWalletColor">Warna penanda</label>
+            <select id="newWalletColor" class="input">
+              <option value="#1D7AFC">Biru</option>
+              <option value="#F59E0B">Kuning</option>
+              <option value="#22C55E">Hijau</option>
+              <option value="#7C3AED">Ungu</option>
+              <option value="#FF4D4D">Merah</option>
+              <option value="#71717A">Abu-abu</option>
             </select>
           </div>
-          <div class="flex justify-end gap-2 pt-2">
-            <button onclick="closeModal()" class="neo-btn-sm bg-white px-4 py-2 text-sm">Batal</button>
-            <button onclick="submitAddWallet()" class="neo-btn-sm bg-neo-yellow px-4 py-2 text-sm">+ Tambah Dompet</button>
+          <div class="modal-actions">
+            <button type="button" onclick="closeModal()" class="btn btn-ghost">Batal</button>
+            <button type="button" onclick="submitAddWallet()" class="btn btn-primary">Tambah dompet</button>
           </div>
         `,
-        'bg-neo-yellow'
+        'default'
       );
     }
 
@@ -1958,7 +3020,7 @@
       const color = document.getElementById('newWalletColor').value;
 
       if (!name) {
-        showToast('Nama dompet tidak boleh kosong!', 'error');
+        showToast('Nama dompet tidak boleh kosong.', 'error');
         return;
       }
 
@@ -1974,7 +3036,7 @@
       saveData();
       renderAll();
       closeModal();
-      showToast(`Dompet "${name}" berhasil ditambahkan!`, 'success');
+      showToast(`Dompet "${name}" ditambahkan`, 'success');
     }
 
     function openDeleteWalletModal(walletId) {
@@ -1982,22 +3044,20 @@
       if (!w || w.isCash) return;
 
       openModal(
-        'Hapus 1 Dompet?',
+        'Hapus dompet?',
         `
-          <div class="bg-white border-2 border-[#111111] rounded p-3.5 space-y-1">
-            <div class="text-xs font-bold uppercase text-neutral-500">Dompet yang akan dihapus:</div>
-            <div class="font-bold text-lg">${escapeHTML(w.name)}</div>
-            <div class="text-sm font-medium">Sisa Saldo: <span class="font-mono-num font-extrabold">${formatRupiah(w.balance)}</span></div>
+          <div class="info-box">
+            <span class="eyebrow">Dompet</span>
+            <div class="info-title">${escapeHTML(w.name)}</div>
+            <div class="info-sub">Sisa saldo: <span class="mono strong">${formatRupiah(w.balance)}</span></div>
           </div>
-          <p class="text-xs font-medium text-neutral-700">
-            Dompet ini akan dihapus dari daftar saldo. Riwayat transaksi lama yang pernah memakai dompet ini tetap tersimpan.
-          </p>
-          <div class="flex justify-end gap-2 pt-2">
-            <button onclick="closeModal()" class="neo-btn-sm bg-white px-4 py-2 text-sm">Batal</button>
-            <button onclick="deleteWallet('${w.id}')" class="neo-btn-sm bg-neo-danger px-4 py-2 text-sm">🗑️ Ya, Hapus</button>
+          <p class="modal-text">Dompet dihapus dari daftar saldo. Riwayat transaksi lama tetap tersimpan.</p>
+          <div class="modal-actions">
+            <button type="button" onclick="closeModal()" class="btn btn-ghost">Batal</button>
+            <button type="button" onclick="deleteWallet('${w.id}')" class="btn btn-danger">Hapus</button>
           </div>
         `,
-        'bg-neo-danger'
+        'danger'
       );
     }
 
@@ -2013,7 +3073,7 @@
     }
 
     // =========================================
-    // AKSI TRANSAKSI (SIMPAN, CEK SALDO, LUNASI, HAPUS 1)
+    // AKSI TRANSAKSI
     // =========================================
     function updateProfitPreview() {
       const modal = Number(document.getElementById('txModal').value) || 0;
@@ -2026,15 +3086,16 @@
 
       valEl.textContent = (profit >= 0 ? '+' : '') + formatRupiah(profit);
 
+      box.classList.remove('is-positive', 'is-negative', 'is-neutral');
       if (profit > 0) {
-        box.className = 'border-[3px] border-[#111111] rounded-md p-3.5 bg-neo-mint flex flex-wrap items-center justify-between gap-2';
-        hintEl.textContent = 'Mantap! Transaksi ini menghasilkan keuntungan.';
+        box.classList.add('is-positive');
+        hintEl.textContent = 'Transaksi ini menghasilkan keuntungan.';
       } else if (profit < 0) {
-        box.className = 'border-[3px] border-[#111111] rounded-md p-3.5 bg-neo-danger flex flex-wrap items-center justify-between gap-2';
-        hintEl.textContent = 'Perhatian: Harga jual lebih rendah dari modal (Rugi)!';
+        box.classList.add('is-negative');
+        hintEl.textContent = 'Harga jual lebih rendah dari modal.';
       } else {
-        box.className = 'border-[3px] border-[#111111] rounded-md p-3.5 bg-neo-yellow flex flex-wrap items-center justify-between gap-2';
-        hintEl.textContent = 'Harga Jual dikurangi Harga Modal';
+        box.classList.add('is-neutral');
+        hintEl.textContent = 'Harga jual dikurangi harga modal.';
       }
     }
 
@@ -2051,44 +3112,45 @@
       const jual = Number(document.getElementById('txJual').value);
 
       if (!product || isNaN(modal) || isNaN(jual)) {
-        showToast('Lengkapi semua kolom transaksi dengan benar!', 'error');
+        showToast('Lengkapi semua kolom transaksi dengan benar.', 'error');
         return;
       }
 
       if (status === 'kasbon' && !customer) {
-        showToast('Isi Nama Pelanggan/No. HP untuk transaksi Kasbon!', 'warning');
+        showToast('Isi nama pelanggan atau no. HP untuk transaksi kasbon.', 'warning');
         document.getElementById('txCustomer').focus();
         return;
       }
 
       const sourceWallet = wallets.find((w) => w.id === walletId);
       if (!sourceWallet) {
-        showToast('Dompet sumber tidak ditemukan!', 'error');
+        showToast('Dompet sumber tidak ditemukan.', 'error');
         return;
       }
 
       const payload = { date, category, product, customer, walletId, status, modal, jual };
 
-      // Peringatkan jika saldo dompet sumber tidak mencukupi
       if (Number(sourceWallet.balance) < modal) {
         pendingTxPayload = payload;
         openModal(
-          'Saldo Dompet Tidak Cukup!',
+          'Saldo dompet tidak cukup',
           `
-            <div class="bg-white border-2 border-[#111111] rounded p-3.5 text-sm space-y-1">
-              <div>Dompet: <strong>${escapeHTML(sourceWallet.name)}</strong></div>
-              <div>Saldo Saat Ini: <span class="font-mono-num font-bold">${formatRupiah(sourceWallet.balance)}</span></div>
-              <div>Harga Modal: <span class="font-mono-num font-bold text-red-600">${formatRupiah(modal)}</span></div>
+            <div class="info-box">
+              <span class="eyebrow">Dompet</span>
+              <div class="info-title">${escapeHTML(sourceWallet.name)}</div>
+              <div class="info-sub">Saldo saat ini: <span class="mono strong">${formatRupiah(sourceWallet.balance)}</span></div>
+              <div class="info-sub">Harga modal: <span class="mono amount-negative strong">${formatRupiah(modal)}</span></div>
             </div>
-            <p class="text-xs font-medium text-neutral-700">
-              Jika dilanjutkan, saldo <strong>${escapeHTML(sourceWallet.name)}</strong> akan menjadi minus (<span class="font-mono-num font-bold">${formatRupiah(Number(sourceWallet.balance) - modal)}</span>). Tetap lanjutkan?
+            <p class="modal-text">
+              Jika dilanjutkan, saldo ${escapeHTML(sourceWallet.name)} menjadi
+              <span class="mono strong">${formatRupiah(Number(sourceWallet.balance) - modal)}</span>.
             </p>
-            <div class="flex justify-end gap-2 pt-2">
-              <button onclick="pendingTxPayload=null; closeModal()" class="neo-btn-sm bg-white px-4 py-2 text-sm">Batal</button>
-              <button onclick="confirmSavePendingTx()" class="neo-btn-sm bg-neo-yellow px-4 py-2 text-sm">Tetap Simpan</button>
+            <div class="modal-actions">
+              <button type="button" onclick="pendingTxPayload=null; closeModal()" class="btn btn-ghost">Batal</button>
+              <button type="button" onclick="confirmSavePendingTx()" class="btn btn-primary">Tetap simpan</button>
             </div>
           `,
-          'bg-neo-yellow'
+          'warning'
         );
         return;
       }
@@ -2108,10 +3170,8 @@
       const sourceWallet = wallets.find((w) => w.id === p.walletId);
       if (!sourceWallet) return;
 
-      // Potong saldo sumber sebesar Harga Modal
       sourceWallet.balance = Number(sourceWallet.balance) - p.modal;
 
-      // Jika Lunas Tunai, otomatis tambah Kas Tunai sebesar Harga Jual
       if (p.status === 'lunas_tunai') {
         const cashWallet = wallets.find((w) => w.isCash);
         if (cashWallet) {
@@ -2136,14 +3196,13 @@
       saveData();
       renderAll();
 
-      // Reset form sebagian
       document.getElementById('txProduct').value = '';
       document.getElementById('txCustomer').value = '';
       document.getElementById('txModal').value = '';
       document.getElementById('txJual').value = '';
       updateProfitPreview();
 
-      showToast(`Transaksi "${p.product}" tersimpan!`, 'success');
+      showToast(`Transaksi "${p.product}" tersimpan`, 'success');
     }
 
     function openLunasiModal(txId) {
@@ -2151,24 +3210,20 @@
       if (!tx) return;
 
       openModal(
-        'Lunasi Kasbon',
+        'Lunasi kasbon',
         `
-          <div class="bg-white border-2 border-[#111111] rounded p-3 text-sm">
-            <div class="font-bold">${escapeHTML(tx.product)}</div>
-            ${tx.customer ? `<div class="text-xs text-neutral-600">${escapeHTML(tx.customer)}</div>` : ''}
-            <div class="font-mono-num text-lg font-extrabold mt-1">${formatRupiah(tx.jual)}</div>
+          <div class="info-box">
+            <div class="info-title">${escapeHTML(tx.product)}</div>
+            ${tx.customer ? `<div class="info-sub">${escapeHTML(tx.customer)}</div>` : ''}
+            <div class="mono" style="font-size:18px;font-weight:700;margin-top:8px">${formatRupiah(tx.jual)}</div>
           </div>
-          <p class="text-sm font-medium">Pilih metode pelunasan dari pelanggan:</p>
-          <div class="flex flex-col gap-2">
-            <button onclick="lunasiKasbon('${tx.id}', true)" class="neo-btn bg-neo-mint py-2.5 text-sm">
-              💵 Lunas Tunai (+ Tambah ke Kas Tunai)
-            </button>
-            <button onclick="lunasiKasbon('${tx.id}', false)" class="neo-btn bg-neo-blue py-2.5 text-sm">
-              🏦 Lunas Transfer / Non-Tunai
-            </button>
+          <p class="modal-text">Pilih metode pelunasan dari pelanggan.</p>
+          <div class="modal-actions vertical">
+            <button type="button" onclick="lunasiKasbon('${tx.id}', true)" class="btn btn-primary btn-block">Lunas tunai (masuk kas tunai)</button>
+            <button type="button" onclick="lunasiKasbon('${tx.id}', false)" class="btn btn-ghost btn-block">Lunas transfer</button>
           </div>
         `,
-        'bg-neo-mint'
+        'success'
       );
     }
 
@@ -2187,7 +3242,7 @@
       saveData();
       renderAll();
       closeModal();
-      showToast('Kasbon berhasil dilunasi!', 'success');
+      showToast('Kasbon berhasil dilunasi', 'success');
     }
 
     function openDeleteTxModal(txId) {
@@ -2195,38 +3250,30 @@
       if (!tx) return;
 
       openModal(
-        'Hapus 1 Transaksi?',
+        'Hapus transaksi?',
         `
-          <div class="bg-white border-2 border-[#111111] rounded p-3.5 space-y-1 text-sm">
-            <div class="flex items-center justify-between gap-2">
-              <span class="neo-badge bg-neo-purple">${escapeHTML(tx.category)}</span>
-              <span class="font-mono-num text-xs font-bold">${formatShortDate(tx.date)}</span>
+          <div class="info-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="pill pill-neutral">${escapeHTML(tx.category)}</span>
+              <span class="mono muted">${formatShortDate(tx.date)}</span>
             </div>
-            <div class="font-bold pt-1">${escapeHTML(tx.product)}</div>
-            ${tx.customer ? `<div class="text-xs text-neutral-600">${escapeHTML(tx.customer)}</div>` : ''}
-            <div class="font-mono-num text-xs text-neutral-700">
-              Modal: <strong>${formatRupiah(tx.modal)}</strong> | Jual: <strong>${formatRupiah(tx.jual)}</strong>
-            </div>
+            <div class="info-title">${escapeHTML(tx.product)}</div>
+            ${tx.customer ? `<div class="info-sub">${escapeHTML(tx.customer)}</div>` : ''}
+            <div class="info-sub">Modal <span class="mono strong">${formatRupiah(tx.modal)}</span> · Jual <span class="mono strong">${formatRupiah(tx.jual)}</span></div>
           </div>
-
-          <label class="flex items-start gap-2.5 bg-white border-2 border-[#111111] p-3 rounded cursor-pointer">
-            <input type="checkbox" id="chkRefundSaldo" class="mt-0.5 w-4 h-4 accent-[#111111]" checked />
-            <span class="text-xs font-bold leading-relaxed">
-              Kembalikan saldo dompet &amp; sesuaikan Kas Tunai
-              <span class="block font-medium text-neutral-600 mt-0.5">
-                (+${formatRupiah(tx.modal)} ke ${escapeHTML(tx.walletName)}${
-                  tx.status === 'lunas_tunai' ? `, -${formatRupiah(tx.jual)} dari Kas Tunai` : ''
-                })
-              </span>
+          <label class="check-row">
+            <input type="checkbox" id="chkRefundSaldo" checked />
+            <span>
+              <strong>Kembalikan saldo dompet</strong>
+              <small>(+${formatRupiah(tx.modal)} ke ${escapeHTML(tx.walletName)}${tx.status === 'lunas_tunai' ? `, -${formatRupiah(tx.jual)} dari kas tunai` : ''})</small>
             </span>
           </label>
-
-          <div class="flex justify-end gap-2 pt-2">
-            <button onclick="closeModal()" class="neo-btn-sm bg-white px-4 py-2 text-sm">Batal</button>
-            <button onclick="deleteTransaction('${tx.id}')" class="neo-btn-sm bg-neo-danger px-4 py-2 text-sm">🗑️ Ya, Hapus</button>
+          <div class="modal-actions">
+            <button type="button" onclick="closeModal()" class="btn btn-ghost">Batal</button>
+            <button type="button" onclick="deleteTransaction('${tx.id}')" class="btn btn-danger">Hapus</button>
           </div>
         `,
-        'bg-neo-danger'
+        'danger'
       );
     }
 
@@ -2251,14 +3298,12 @@
       saveData();
       renderAll();
       closeModal();
-      showToast('1 transaksi dihapus' + (refund ? ' & saldo disesuaikan' : ''), 'warning');
+      showToast('Transaksi dihapus' + (refund ? ' dan saldo disesuaikan' : ''), 'warning');
     }
 
     // =========================================
-    // EXPORT CSV, BACKUP JSON, IMPORT & RESET GANDA
+    // EXPORT, BACKUP, IMPORT & RESET
     // =========================================
-    // Simpan file di perangkat native (APK) lewat Filesystem + Share sheet.
-    // Di browser biasa tetap memakai download <a>.
     async function saveFileToDevice(filename, content, mimeType, successMessage) {
       const cap = window.Capacitor;
       if (cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform()) {
@@ -2297,7 +3342,7 @@
 
     function exportCSV() {
       if (transactions.length === 0) {
-        showToast('Belum ada transaksi untuk di-export!', 'warning');
+        showToast('Belum ada transaksi untuk di-export.', 'warning');
         return;
       }
 
@@ -2319,7 +3364,7 @@
         'conterku-transaksi.csv',
         csvContent,
         'text/csv;charset=utf-8;',
-        'File conterku-transaksi.csv berhasil disimpan!'
+        'File conterku-transaksi.csv berhasil disimpan.'
       );
     }
 
@@ -2334,7 +3379,7 @@
         'conterku-backup.json',
         JSON.stringify(payload, null, 2),
         'application/json',
-        'Backup conterku-backup.json berhasil disimpan!'
+        'Backup conterku-backup.json berhasil disimpan.'
       );
     }
 
@@ -2353,50 +3398,49 @@
           transactions = data.transactions.map(normalizeTx);
           saveData();
           renderAll();
-          showToast('Data JSON berhasil di-import!', 'success');
+          showToast('Data JSON berhasil di-import.', 'success');
         } catch (err) {
-          showToast('Gagal import JSON: format file tidak valid!', 'error');
+          showToast('Gagal import JSON: format file tidak valid.', 'error');
         }
         e.target.value = '';
       };
       reader.readAsText(file);
     }
 
-    // Konfirmasi Ganda untuk Reset Semua Data
     function openResetModalStep1() {
       openModal(
-        'Reset Semua Data? (1/2)',
+        'Reset semua data? (1/2)',
         `
-          <p class="text-sm font-medium">Semua riwayat transaksi akan dihapus permanen dan saldo seluruh dompet dikembalikan ke <strong>Rp 0</strong>.</p>
-          <p class="text-xs font-bold text-red-600">Pastikan Anda sudah melakukan Backup JSON terlebih dahulu!</p>
-          <div class="flex justify-end gap-2 pt-2">
-            <button onclick="closeModal()" class="neo-btn-sm bg-white px-4 py-2 text-sm">Batal</button>
-            <button onclick="openResetModalStep2()" class="neo-btn-sm bg-neo-yellow px-4 py-2 text-sm">Lanjut Konfirmasi →</button>
+          <p class="modal-text">Semua riwayat transaksi akan dihapus permanen dan saldo seluruh dompet dikembalikan ke <span class="strong">Rp 0</span>.</p>
+          <p class="modal-text">Pastikan Anda sudah melakukan backup JSON terlebih dahulu.</p>
+          <div class="modal-actions">
+            <button type="button" onclick="closeModal()" class="btn btn-ghost">Batal</button>
+            <button type="button" onclick="openResetModalStep2()" class="btn btn-primary">Lanjut</button>
           </div>
         `,
-        'bg-neo-yellow'
+        'warning'
       );
     }
 
     function openResetModalStep2() {
       openModal(
-        'Konfirmasi Akhir Reset (2/2)',
+        'Konfirmasi reset (2/2)',
         `
-          <p class="text-sm font-bold">Ketik kata <span class="font-mono-num bg-neo-yellow px-1.5 py-0.5 border border-[#111111] rounded">RESET</span> di bawah ini untuk menghapus seluruh data ConterKu:</p>
-          <input type="text" id="confirmResetInput" class="neo-input font-mono-num uppercase" placeholder="Ketik RESET" />
-          <div class="flex justify-end gap-2 pt-2">
-            <button onclick="closeModal()" class="neo-btn-sm bg-white px-4 py-2 text-sm">Batal</button>
-            <button onclick="executeResetAllData()" class="neo-btn-sm bg-neo-danger px-4 py-2 text-sm">🗑️ Hapus Semua Data</button>
+          <p class="modal-text">Ketik kata <span class="mono strong">RESET</span> untuk menghapus seluruh data ConterKu.</p>
+          <input type="text" id="confirmResetInput" class="input mono" placeholder="Ketik RESET" autocomplete="off" />
+          <div class="modal-actions">
+            <button type="button" onclick="closeModal()" class="btn btn-ghost">Batal</button>
+            <button type="button" onclick="executeResetAllData()" class="btn btn-danger">Hapus semua data</button>
           </div>
         `,
-        'bg-neo-danger'
+        'danger'
       );
     }
 
     function executeResetAllData() {
       const val = (document.getElementById('confirmResetInput')?.value || '').trim().toUpperCase();
       if (val !== 'RESET') {
-        showToast('Ketik kata RESET dengan benar untuk melanjutkan!', 'error');
+        showToast('Ketik kata RESET dengan benar untuk melanjutkan.', 'error');
         return;
       }
       wallets = DEFAULT_WALLETS.map((w) => ({ ...w, balance: 0 }));
@@ -2404,7 +3448,7 @@
       saveData();
       renderAll();
       closeModal();
-      showToast('Seluruh data ConterKu telah di-reset!', 'warning');
+      showToast('Seluruh data ConterKu telah di-reset.', 'warning');
     }
 
     function loadSampleDataAction() {
@@ -2412,7 +3456,7 @@
       transactions = generateSampleTransactions();
       saveData();
       renderAll();
-      showToast('Data contoh ConterKu berhasil dimuat!', 'info');
+      showToast('Data contoh berhasil dimuat.', 'info');
     }
 
     // =========================================
@@ -2428,30 +3472,20 @@
       loadData();
       renderAll();
 
-      // Form transaksi
       document.getElementById('txForm').addEventListener('submit', handleTxSubmit);
       document.getElementById('txModal').addEventListener('input', updateProfitPreview);
       document.getElementById('txJual').addEventListener('input', updateProfitPreview);
 
-      // Filter Riwayat
       document.getElementById('searchTx').addEventListener('input', renderTransactions);
       document.getElementById('filterStatus').addEventListener('change', renderTransactions);
       document.getElementById('filterWallet').addEventListener('change', renderTransactions);
 
-      // Tombol aksi & Pengaturan
       document.getElementById('btnAddWallet').addEventListener('click', openAddWalletModal);
       document.getElementById('btnExportCSV').addEventListener('click', exportCSV);
       document.getElementById('btnBackupJSON').addEventListener('click', backupJSON);
       document.getElementById('inputImportJSON').addEventListener('change', handleImportJSON);
       document.getElementById('btnResetData').addEventListener('click', openResetModalStep1);
       document.getElementById('btnSampleData').addEventListener('click', loadSampleDataAction);
-
-      // Upload & Reset Logo Kustom
-      document.getElementById('inputLogoUpload').addEventListener('change', (e) => {
-        handleLogoUpload(e.target.files[0]);
-        e.target.value = '';
-      });
-      document.getElementById('btnResetLogo').addEventListener('click', resetLogoToDefault);
     });
   </script>
 </body>

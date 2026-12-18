@@ -4,22 +4,22 @@ const config: CapacitorConfig = {
   appId: 'id.canacreid.conterku',
   appName: 'ConterKu',
   webDir: 'www',
-  backgroundColor: '#FFFDF5',
+  backgroundColor: '#F6F6F4',
   android: {
-    backgroundColor: '#FFFDF5',
+    backgroundColor: '#F6F6F4',
     allowMixedContent: false,
   },
   plugins: {
     SplashScreen: {
       launchShowDuration: 900,
       launchAutoHide: true,
-      backgroundColor: '#FFFDF5',
+      backgroundColor: '#F6F6F4',
       androidScaleType: 'CENTER_CROP',
       showSpinner: false,
     },
     StatusBar: {
       style: 'DARK',
-      backgroundColor: '#FFFDF5',
+      backgroundColor: '#F6F6F4',
       overlaysWebView: false,
     },
   },
