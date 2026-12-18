@@ -2150,11 +2150,11 @@
                     <svg class="icon"><use href="#i-download"/></svg>
                     Backup JSON
                   </button>
-                  <label class="action-btn" style="cursor:pointer">
+                  <button type="button" id="btnImportJSON" class="action-btn">
                     <svg class="icon"><use href="#i-upload"/></svg>
                     Import JSON
-                    <input type="file" id="inputImportJSON" accept=".json" hidden />
-                  </label>
+                  </button>
+                  <input type="file" id="inputImportJSON" hidden />
                   <button type="button" id="btnSampleData" class="action-btn">
                     <svg class="icon"><use href="#i-receipt"/></svg>
                     Muat data contoh
@@ -2468,12 +2468,43 @@
       ];
     }
 
+    function normalizeWallet(w) {
+      if (!w || typeof w !== 'object' || Array.isArray(w)) return null;
+      const name = String(w.name || '').trim();
+      if (!name) return null;
+      const balance = Number(w.balance);
+      const isCash = Boolean(w.isCash);
+      return {
+        ...w,
+        id: String(w.id || 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+        name,
+        balance: Number.isFinite(balance) ? balance : 0,
+        color: typeof w.color === 'string' && w.color ? w.color : '#71717A',
+        isCash,
+        badge: typeof w.badge === 'string' && w.badge ? w.badge : (isCash ? 'TUNAI' : 'CUSTOM')
+      };
+    }
+
     function normalizeTx(t) {
+      if (!t || typeof t !== 'object' || Array.isArray(t)) return null;
+      const modal = Number(t.modal);
+      const jual = Number(t.jual);
+      const profit = Number(t.profit);
+      const safeModal = Number.isFinite(modal) ? modal : 0;
+      const safeJual = Number.isFinite(jual) ? jual : 0;
       return {
         ...t,
+        id: String(t.id || 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+        date: typeof t.date === 'string' && t.date ? t.date : getTodayDateString(),
+        category: t.category || 'Lainnya',
+        walletId: t.walletId || '',
+        walletName: t.walletName || '',
         product: t.product || t.note || 'Transaksi',
         customer: t.customer || '',
-        status: t.status === 'lunas_nontunai' ? 'lunas_transfer' : t.status
+        modal: safeModal,
+        jual: safeJual,
+        profit: Number.isFinite(profit) ? profit : safeJual - safeModal,
+        status: t.status === 'lunas_nontunai' ? 'lunas_transfer' : (t.status || 'lunas_tunai')
       };
     }
 
@@ -2485,14 +2516,14 @@
 
         if (savedWallets || savedTx) {
           wallets = savedWallets ? JSON.parse(savedWallets) : JSON.parse(JSON.stringify(DEFAULT_WALLETS));
-          transactions = (savedTx ? JSON.parse(savedTx) : []).map(normalizeTx);
+          transactions = (savedTx ? JSON.parse(savedTx) : []).map(normalizeTx).filter(Boolean);
         } else {
           const legacyWallets = localStorage.getItem(LEGACY_WALLETS_KEY);
           const legacyTx = localStorage.getItem(LEGACY_TX_KEY);
 
           if (legacyWallets || legacyTx) {
             wallets = legacyWallets ? JSON.parse(legacyWallets) : JSON.parse(JSON.stringify(DEFAULT_WALLETS));
-            transactions = (legacyTx ? JSON.parse(legacyTx) : []).map(normalizeTx);
+            transactions = (legacyTx ? JSON.parse(legacyTx) : []).map(normalizeTx).filter(Boolean);
             saveData();
           } else if (!isInit) {
             wallets = JSON.parse(JSON.stringify(DEFAULT_WALLETS));
@@ -3309,20 +3340,28 @@
       if (cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform()) {
         try {
           const { Filesystem, Share } = cap.Plugins;
-          const base64 = btoa(unescape(encodeURIComponent(content)));
+          // Tulis teks apa adanya (UTF-8). Jangan kirim data yang sudah di-base64
+          // dengan encoding 'base64' karena bukan nama charset yang valid.
           const written = await Filesystem.writeFile({
             path: filename,
-            data: base64,
+            data: content,
             directory: 'CACHE',
-            encoding: 'base64'
+            encoding: 'utf8'
           });
-          await Share.share({
-            title: filename,
-            text: 'File dari ConterKu',
-            url: written.uri,
-            dialogTitle: 'Simpan atau bagikan ' + filename
-          });
-          showToast(successMessage, 'success');
+          try {
+            await Share.share({
+              title: filename,
+              files: [written.uri],
+              dialogTitle: 'Simpan atau bagikan ' + filename
+            });
+            showToast(successMessage, 'success');
+          } catch (shareErr) {
+            if (/cancel/i.test(shareErr && shareErr.message ? shareErr.message : String(shareErr))) {
+              showToast('Berbagi file dibatalkan.', 'info');
+            } else {
+              throw shareErr;
+            }
+          }
         } catch (err) {
           console.error('Gagal menyimpan file:', err);
           showToast('Gagal menyimpan file: ' + (err.message || err), 'error');
@@ -3335,8 +3374,10 @@
       const a = document.createElement('a');
       a.href = url;
       a.download = filename;
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast(successMessage, 'success');
     }
 
@@ -3383,26 +3424,71 @@
       );
     }
 
+    function parseBackupJSON(text) {
+      const raw = String(text || '').replace(/^\uFEFF/, '').trim();
+      if (!raw) throw new Error('File kosong');
+
+      try {
+        return JSON.parse(raw);
+      } catch (err) {
+        // Kompatibilitas: backup lama sempat tersimpan sebagai teks base64.
+        const compact = raw.replace(/\s+/g, '');
+        if (compact.length % 4 === 0 && /^[A-Za-z0-9+/]+={0,2}$/.test(compact)) {
+          try {
+            const binary = atob(compact);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            const decoded = new TextDecoder('utf-8').decode(bytes);
+            return JSON.parse(decoded.replace(/^\uFEFF/, ''));
+          } catch (_) {
+            // Biarkan error JSON asli dilempar di bawah.
+          }
+        }
+        throw err;
+      }
+    }
+
     function handleImportJSON(e) {
-      const file = e.target.files[0];
+      const input = e.target;
+      const file = input.files && input.files[0];
       if (!file) return;
+      input.value = '';
 
       const reader = new FileReader();
       reader.onload = function (ev) {
         try {
-          const data = JSON.parse(ev.target.result);
-          if (!Array.isArray(data.wallets) || !Array.isArray(data.transactions)) {
+          const data = parseBackupJSON(ev.target.result);
+          if (
+            !data ||
+            typeof data !== 'object' ||
+            Array.isArray(data) ||
+            !Array.isArray(data.wallets) ||
+            !Array.isArray(data.transactions)
+          ) {
             throw new Error('Format tidak sesuai');
           }
-          wallets = data.wallets;
-          transactions = data.transactions.map(normalizeTx);
+
+          const importedWallets = data.wallets.map(normalizeWallet);
+          if (importedWallets.some((w) => !w)) {
+            throw new Error('Data dompet tidak valid');
+          }
+
+          const importedTransactions = data.transactions.map(normalizeTx);
+          if (importedTransactions.some((t) => !t)) {
+            throw new Error('Data transaksi tidak valid');
+          }
+
+          wallets = importedWallets;
+          transactions = importedTransactions;
           saveData();
           renderAll();
           showToast('Data JSON berhasil di-import.', 'success');
         } catch (err) {
           showToast('Gagal import JSON: format file tidak valid.', 'error');
         }
-        e.target.value = '';
+      };
+      reader.onerror = function () {
+        showToast('Gagal membaca file backup.', 'error');
       };
       reader.readAsText(file);
     }
@@ -3483,6 +3569,9 @@
       document.getElementById('btnAddWallet').addEventListener('click', openAddWalletModal);
       document.getElementById('btnExportCSV').addEventListener('click', exportCSV);
       document.getElementById('btnBackupJSON').addEventListener('click', backupJSON);
+      document.getElementById('btnImportJSON').addEventListener('click', () => {
+        document.getElementById('inputImportJSON').click();
+      });
       document.getElementById('inputImportJSON').addEventListener('change', handleImportJSON);
       document.getElementById('btnResetData').addEventListener('click', openResetModalStep1);
       document.getElementById('btnSampleData').addEventListener('click', loadSampleDataAction);
