@@ -9,6 +9,7 @@ Repo: [github.com/penyatirhandal/Conterku](https://github.com/penyatirhandal/Con
 ## Arsitektur
 
 - **Web app** (`www/index.html`) — satu halaman HTML dengan Tailwind CSS yang di-compile lokal.
+- **Laporan PDF** — dibuat offline di perangkat memakai jsPDF + autoTable yang dibundel di `www/assets/vendor/`.
 - **Capacitor 9** — membungkus web app menjadi aplikasi Android native.
 - **GitHub Actions** — setiap push ke `main` otomatis membangun APK debug dan menerbitkannya sebagai GitHub Release.
 
@@ -59,6 +60,17 @@ npx serve www            # atau buka www/index.html langsung di browser
 4. Commit `android/app/src/main/res/` lalu push.
 
 Logo di dalam aplikasi memakai `www/assets/logo.png` dan bersifat tetap (tidak ada fitur unggah logo/profil pengguna).
+
+## Laporan PDF
+
+Buka tab **Pengaturan** (ikon gerigi di header HP atau menu *Pengaturan* di sidebar desktop):
+
+- Pilih periode: **7 hari**, **30 hari**, **Bulan ini**, **Semua**, atau rentang tanggal sendiri.
+- Ringkasan omzet, laba bersih, jumlah transaksi, dan kasbon langsung diperbarui.
+- Atur opsi **Sertakan tabel transaksi** dan **Sertakan ringkasan dompet**.
+- Tekan **Unduh laporan PDF**. Di browser file langsung terunduh; di APK file disimpan lewat share sheet Android.
+- PDF memuat kepala laporan, ringkasan, tabel dompet, rincian transaksi dengan warna status, total, dan nomor halaman.
+- Semua proses berjalan di perangkat tanpa koneksi internet.
 
 ## Data & backup
 
